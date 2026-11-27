@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRYOUT TKA SD 2027 — Bahasa Indonesia & Matematika</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .selectable-text {
+      user-select: text;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+    .cheat-pulse {
+      animation: pulseBorder 1.5s infinite;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold shadow-md">
+          TKA
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-tight">TRYOUT TKA SD 2027</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Simulasi Tes Kemampuan Akademik • B. Indonesia & Matematika</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="syncBadge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="syncBadgeText">Sistem Siap</span>
+        </div>
+        <button id="btnTeacherMode" onclick="openPinModal()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Mode Guru</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOAST / MESSAGE BOX -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: STUDENT LOGIN & PACKAGE SELECTION ==================== -->
+    <section id="viewLogin" class="fade-in max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-700 p-6 sm:p-8 text-white relative overflow-hidden">
+          <div class="relative z-10">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold tracking-wider uppercase mb-3">
+              Ujian Berbasis Komputer & Ponsel • Kisi-Kisi Resmi 2027
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight mb-2">Selamat Datang di TRYOUT TKA SD 2027</h2>
+            <p class="text-blue-100 text-sm sm:text-base max-w-xl">
+              Silakan pilih mata pelajaran dan paket soal sesuai instruksi pengawas/guru, lalu lengkapi identitas diri dengan benar.
+            </p>
+          </div>
+          <svg class="absolute -right-8 -bottom-8 w-48 h-48 text-white/10" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm0 13l-7-3.18V17l7 3.18L19 17v-5.18L12 15z"/>
+          </svg>
+        </div>
+
+        <!-- Warning Anti-Cheat Notice -->
+        <div class="bg-amber-50 border-b border-amber-200 px-6 py-3.5 flex items-start gap-3">
+          <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <div class="text-xs sm:text-sm text-amber-900">
+            <strong class="font-bold">PERHATIAN SISTEM ANTI-CURANG AKTIF:</strong> Waktu pengerjaan adalah <strong>75 menit</strong> (30 soal). Selama ujian berlangsung, dilarang berpindah tab, mengecilkan browser, atau membuka aplikasi lain di HP. <strong>1 kali keluar layar akan langsung menghentikan ujian secara otomatis</strong> dan tercatat sebagai <strong>CURANG</strong>.
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="studentLoginForm" onsubmit="handleStartExam(event)" class="p-6 sm:p-8 space-y-6">
+          <!-- Step 1: Pilih Mapel -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">1. Pilih Mata Pelajaran</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <label class="cursor-pointer relative">
+                <input type="radio" name="mapel" value="BIN" class="peer sr-only" checked onchange="onSubjectChange()">
+                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-50/70 hover:bg-slate-50 transition flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-slate-900 text-base">Bahasa Indonesia</div>
+                    <div class="text-xs text-slate-500">5 Paket • 30 Soal • Teks & Gambar</div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer relative">
+                <input type="radio" name="mapel" value="MTK" class="peer sr-only" onchange="onSubjectChange()">
+                <div class="p-4 rounded-2xl border-2 border-slate-200 peer-checked:border-indigo-600 peer-checked:bg-indigo-50/70 hover:bg-slate-50 transition flex items-center gap-3.5">
+                  <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-slate-900 text-base">Matematika</div>
+                    <div class="text-xs text-slate-500">5 Paket • 30 Soal • Visual Geometri & Data</div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 2: Pilih Paket -->
+          <div>
+            <label class="block text-sm font-bold text-slate-800 mb-2.5">2. Pilih Paket Soal</label>
+            <div class="grid grid-cols-5 gap-2 sm:gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="paket" value="1" class="peer sr-only" checked>
+                <div class="py-3 px-2 text-center rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs sm:text-sm transition">
+                  Paket 1
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paket" value="2" class="peer sr-only">
+                <div class="py-3 px-2 text-center rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs sm:text-sm transition">
+                  Paket 2
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paket" value="3" class="peer sr-only">
+                <div class="py-3 px-2 text-center rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs sm:text-sm transition">
+                  Paket 3
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paket" value="4" class="peer sr-only">
+                <div class="py-3 px-2 text-center rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs sm:text-sm transition">
+                  Paket 4
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paket" value="5" class="peer sr-only">
+                <div class="py-3 px-2 text-center rounded-xl border-2 border-slate-200 peer-checked:border-blue-600 peer-checked:bg-blue-600 peer-checked:text-white font-bold text-xs sm:text-sm transition">
+                  Paket 5
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Identitas Siswa -->
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-sm font-bold text-slate-800 mb-3">3. Identitas Peserta Ujian</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inpNama" class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap Siswa *</label>
+                <input id="inpNama" type="text" required placeholder="Contoh: Ahmad Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition" />
+              </div>
+              <div>
+                <label for="inpTglLahir" class="block text-xs font-semibold text-slate-600 mb-1">Tanggal Lahir *</label>
+                <input id="inpTglLahir" type="date" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition" />
+              </div>
+              <div>
+                <label for="inpSekolah" class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekolah *</label>
+                <input id="inpSekolah" type="text" required placeholder="Contoh: SDN 01 Nusantara" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition" />
+              </div>
+              <div>
+                <label for="inpAbsen" class="block text-xs font-semibold text-slate-600 mb-1">Nomor Absen *</label>
+                <input id="inpAbsen" type="number" min="1" max="99" required placeholder="Contoh: 12" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-medium transition" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Token Ujian (Tanpa bocoran) -->
+          <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+            <label for="inpToken" class="block text-sm font-bold text-slate-800 mb-1">4. Token Akses Ujian *</label>
+            <p class="text-xs text-slate-500 mb-3">Masukkan kode token rahasia yang diberikan oleh guru/pengawas ujian Anda.</p>
+            <input id="inpToken" type="text" required autocomplete="off" placeholder="KETIK TOKEN UJIAN DI SINI" class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-center text-base font-extrabold tracking-widest uppercase bg-white transition" />
+          </div>
+
+          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 active:scale-[0.99] text-white font-extrabold text-base shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition">
+            <span>MULAI TRYOUT SEKARANG</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE EXAM INTERFACE ==================== -->
+    <section id="viewExam" class="hidden fade-in">
+      <!-- Sticky Exam Status Bar -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="examSubjectBadge" class="px-3 py-1 rounded-lg bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">Bahasa Indonesia</span>
+          <span id="examPacketBadge" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">Paket 1</span>
+          <div class="hidden md:block text-xs text-slate-500 border-l border-slate-200 pl-3">
+            Peserta: <strong id="examStudentName" class="text-slate-800">-</strong> (<span id="examStudentSchool">-</span>)
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 ml-auto">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-extrabold text-sm">
+            <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="examTimerDisplay">75:00</span>
+          </div>
+          <button onclick="openNavDrawer()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+            </svg>
+            <span>Daftar Soal (<span id="answeredCountBadge">0</span>/30)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Question Grid (Responsive 2 Columns on Desktop, Stacked on Mobile) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Top: Stimulus Card (Illustration + Passage/Visual) -->
+        <div class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg" id="stimulusLabel">Stimulus Bacaan</span>
+            <span class="text-xs text-slate-400 font-medium" id="wordCountLabel"></span>
+          </div>
+          <!-- SVG Illustration Container -->
+          <div id="stimulusSvgBox" class="w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 mb-4 flex items-center justify-center p-2"></div>
+          <!-- Passage / Context Text -->
+          <div id="stimulusTextBox" class="selectable-text text-sm sm:text-[15px] leading-relaxed text-slate-700 space-y-3 text-justify"></div>
+        </div>
+
+        <!-- Right/Bottom: Question & Options Card -->
+        <div class="lg:col-span-6 bg-white rounded-3xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-base" id="qNumberBadge">1</span>
+                <div>
+                  <div class="text-xs font-bold text-slate-400 uppercase" id="qCompetencyLabel">Pemahaman Tekstual</div>
+                  <div class="text-xs font-extrabold text-blue-700" id="qTypeLabel">Pilihan Ganda</div>
+                </div>
+              </div>
+              <button id="btnFlagQuestion" onclick="toggleFlagQuestion()" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition">
+                <span>⚑ Ragu-ragu</span>
+              </button>
+            </div>
+
+            <!-- Question Stem -->
+            <div id="questionStemText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug mb-5"></div>
+
+            <!-- Dynamic Answer Options Container -->
+            <div id="optionsContainer" class="space-y-3"></div>
+          </div>
+
+          <!-- Navigation Footer -->
+          <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 font-bold text-sm flex items-center gap-1.5 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm flex items-center gap-1.5 shadow-sm transition">
+              <span>Berikutnya</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+
+            <button id="btnFinishExam" onclick="openFinishConfirmModal()" class="hidden px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center gap-1.5 shadow-md shadow-emerald-600/20 transition">
+              <span>Selesai & Kumpulkan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXAM RESULT & DISCUSSION ==================== -->
+    <section id="viewResult" class="hidden fade-in max-w-4xl mx-auto space-y-6">
+      <!-- Score Summary Card -->
+      <div id="resultBannerCard" class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <div id="resultHeaderBg" class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 sm:p-8 text-white text-center">
+          <div id="resultStatusPill" class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-extrabold uppercase tracking-wider mb-3">
+            UJIAN SELESAI • STATUS: AMAN
+          </div>
+          <h2 id="resultTitleText" class="text-2xl sm:text-3xl font-extrabold mb-1">Hasil Simulasi Tryout TKA SD 2027</h2>
+          <p id="resultSubText" class="text-emerald-100 text-sm">Data hasil ujian telah otomatis tercatat dan dikirimkan ke sistem rekap guru.</p>
+
+          <div class="mt-6 inline-flex flex-col items-center justify-center bg-white/15 backdrop-blur rounded-3xl px-8 py-4 border border-white/25">
+            <span class="text-xs font-bold uppercase tracking-widest text-white/80">Skor Akhir</span>
+            <span id="resultScoreValue" class="text-5xl sm:text-6xl font-black tracking-tight mt-1">0</span>
+            <span class="text-xs font-medium text-white/90 mt-1" id="resultCorrectSummary">Benar 0 dari 30 soal</span>
+          </div>
+        </div>
+
+        <!-- Student Metadata Recap -->
+        <div class="p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50 border-b border-slate-200 text-xs sm:text-sm">
+          <div>
+            <span class="text-slate-400 block text-xs">Nama Peserta</span>
+            <strong id="resNama" class="text-slate-800 font-bold">-</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-xs">Sekolah / Absen</span>
+            <strong id="resSekolah" class="text-slate-800 font-bold">-</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-xs">Mata Pelajaran</span>
+            <strong id="resMapel" class="text-slate-800 font-bold">-</strong>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-xs">Status Pengiriman Cloud</span>
+            <strong id="resCloudStatus" class="text-emerald-600 font-bold">Terkirim ✓</strong>
+          </div>
+        </div>
+
+        <div class="p-5 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="returnToHome()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            ← Kembali ke Halaman Utama
+          </button>
+          <span class="text-xs text-slate-500" id="discussionAccessNote"></span>
+        </div>
+      </div>
+
+      <!-- Discussion & Answer Key Section (Shown only if enabled by Teacher for this packet) -->
+      <div id="discussionWrapper" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">Pembahasan & Kunci Jawaban</h3>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-blue-100 text-blue-700">Diaktifkan oleh Guru</span>
+        </div>
+        <div id="discussionList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: TEACHER DASHBOARD (PIN: GUSLAH1OK) ==================== -->
+    <section id="viewTeacher" class="hidden fade-in space-y-6">
+      <!-- Teacher Header -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-7 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 font-extrabold text-xs">ADMIN & TIM GURU</span>
+            <span class="text-xs text-slate-400">Akses Terverifikasi</span>
+          </div>
+          <h2 class="text-2xl font-extrabold">Panel Kontrol & Manajemen Bank Soal TKA</h2>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1">Atur token rahasia, kunci jawaban, edit soal lintas perangkat, dan pantau skor serta pelanggaran siswa.</p>
+        </div>
+        <button onclick="exitTeacherMode()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm self-start sm:self-center transition">
+          Keluar Mode Guru ✕
+        </button>
+      </div>
+
+      <!-- Teacher Tabs -->
+      <div class="flex overflow-x-auto gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+        <button onclick="switchTeacherTab('rekap')" id="tTab_rekap" class="t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap bg-blue-600 text-white transition">
+          📊 Rekap Skor & Log Curang
+        </button>
+        <button onclick="switchTeacherTab('token')" id="tTab_token" class="t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+          🔑 Token & Kunci Pembahasan
+        </button>
+        <button onclick="switchTeacherTab('editor')" id="tTab_editor" class="t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+          ✏️ Editor Bank Soal (300 Soal)
+        </button>
+        <button onclick="switchTeacherTab('cloud')" id="tTab_cloud" class="t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:bg-slate-100 transition">
+          ☁️ Sinkronisasi Google Spreadsheet
+        </button>
+      </div>
+
+      <!-- TAB 1: REKAP SKOR & LOG CURANG -->
+      <div id="teacherPanel_rekap" class="teacher-panel bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Rekap Nilai & Deteksi Kecurangan Siswa</h3>
+            <p class="text-xs text-slate-500">Menampilkan riwayat pengerjaan lokal & data tersinkronisasi dari Google Spreadsheet.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="pullFromCloud()" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center gap-1.5 border border-indigo-200 transition">
+              <span>↻ Tarik Data Cloud</span>
+            </button>
+            <button onclick="exportResultsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>⬇ Export CSV / Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <select id="filterMapel" onchange="renderResultsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+            <option value="ALL">Semua Mata Pelajaran</option>
+            <option value="BIN">Bahasa Indonesia</option>
+            <option value="MTK">Matematika</option>
+          </select>
+          <select id="filterPaket" onchange="renderResultsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+            <option value="ALL">Semua Paket (1–5)</option>
+            <option value="1">Paket 1</option>
+            <option value="2">Paket 2</option>
+            <option value="3">Paket 3</option>
+            <option value="4">Paket 4</option>
+            <option value="5">Paket 5</option>
+          </select>
+          <select id="filterStatus" onchange="renderResultsTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+            <option value="ALL">Semua Status (Aman & Curang)</option>
+            <option value="AMAN">Status: AMAN</option>
+            <option value="CURANG">Status: CURANG</option>
+          </select>
+          <input id="filterSearch" oninput="renderResultsTable()" type="text" placeholder="Cari nama / sekolah..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white" />
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-2xl bg-blue-50 border border-blue-100">
+            <span class="text-xs text-blue-600 font-semibold">Total Peserta</span>
+            <div id="statTotalPeserta" class="text-xl sm:text-2xl font-black text-blue-900 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+            <span class="text-xs text-emerald-600 font-semibold">Status Aman</span>
+            <div id="statTotalAman" class="text-xl sm:text-2xl font-black text-emerald-900 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100">
+            <span class="text-xs text-rose-600 font-semibold">Terdeteksi Curang</span>
+            <div id="statTotalCurang" class="text-xl sm:text-2xl font-black text-rose-900 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                <th class="p-3">Waktu</th>
+                <th class="p-3">Nama Siswa</th>
+                <th class="p-3">Tgl Lahir</th>
+                <th class="p-3">Sekolah (Absen)</th>
+                <th class="p-3">Mapel / Paket</th>
+                <th class="p-3">Skor</th>
+                <th class="p-3">Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: TOKEN & KUNCI JAWABAN PER PAKET -->
+      <div id="teacherPanel_token" class="teacher-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Pengaturan Token Rahasia & Kunci Pembahasan</h3>
+            <p class="text-xs text-slate-500">Token bersifat rahasia (tidak tampil di layar siswa). Aktifkan/nonaktifkan tampilan kunci & pembahasan setelah ujian selesai.</p>
+          </div>
+          <button onclick="saveAndPublishConfig()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            💾 Simpan & Publikasikan ke Semua Perangkat
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="tokenSettingsGrid"></div>
+      </div>
+
+      <!-- TAB 3: EDITOR BANK SOAL -->
+      <div id="teacherPanel_editor" class="teacher-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Editor Bank Soal Lintas Tim</h3>
+            <p class="text-xs text-slate-500">Edit bacaan stimulus, pertanyaan, opsi jawaban, kunci, atau pembahasan. Perubahan dapat dipublikasikan ke seluruh perangkat.</p>
+          </div>
+          <button onclick="saveAndPublishConfig()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+            ☁️ Publikasikan Editan ke Cloud
+          </button>
+        </div>
+
+        <!-- Selector Mapel, Paket, Nomor -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Mata Pelajaran</label>
+            <select id="editMapel" onchange="loadQuestionToEditor()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+              <option value="BIN">Bahasa Indonesia</option>
+              <option value="MTK">Matematika</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Paket Soal</label>
+            <select id="editPaket" onchange="loadQuestionToEditor()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white">
+              <option value="1">Paket 1</option>
+              <option value="2">Paket 2</option>
+              <option value="3">Paket 3</option>
+              <option value="4">Paket 4</option>
+              <option value="5">Paket 5</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Nomor Soal (1–30)</label>
+            <select id="editNomor" onchange="loadQuestionToEditor()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold bg-white"></select>
+          </div>
+        </div>
+
+        <!-- Editor Form -->
+        <div id="editorFormArea" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-indigo-50 text-indigo-900 font-semibold">
+              Bentuk Soal: <span id="editTypeInfo" class="font-extrabold">-</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 text-slate-700 font-semibold">
+              Kompetensi Kisi-Kisi: <span id="editCompInfo" class="font-extrabold">-</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Teks Stimulus / Bacaan (Berlaku untuk grup stimulus terkait)</label>
+            <textarea id="editStimulusText" rows="5" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm leading-relaxed focus:border-blue-600 outline-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pertanyaan / Pokok Soal</label>
+            <textarea id="editQuestionText" rows="2" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-semibold focus:border-blue-600 outline-none"></textarea>
+          </div>
+
+          <div id="editOptionsArea" class="space-y-2.5"></div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Pembahasan Lengkap</label>
+            <textarea id="editExplanationText" rows="3" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:border-blue-600 outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="saveSingleQuestionEdit()" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-sm transition">
+              ✓ Simpan Perubahan Soal Ini
+            </button>
+            <button onclick="resetSingleQuestionEdit()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+              Reset Soal ke Bawaan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: SINKRONISASI GOOGLE SPREADSHEET -->
+      <div id="teacherPanel_cloud" class="teacher-panel hidden bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Integrasi & Sinkronisasi Google Spreadsheet (Lintas Perangkat)</h3>
+          <p class="text-xs text-slate-500 mt-1">Hubungkan aplikasi ini dengan Google Apps Script Web App agar seluruh nilai siswa, log kecurangan, perubahan token, dan editan soal dari tim guru otomatis tersinkronisasi di semua HP & laptop.</p>
+        </div>
+
+        <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-3">
+          <label for="inpGasUrl" class="block text-xs font-bold text-slate-700">URL Web App Google Apps Script (Deployment URL)</label>
+          <input id="inpGasUrl" type="url" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-mono bg-white focus:border-blue-600 outline-none" />
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="saveGasUrlAndSync()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition">
+              💾 Simpan URL & Sinkronkan Sekarang
+            </button>
+            <button onclick="pullFromCloud()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+              ☁️ Muat Konfigurasi & Data dari Cloud
+            </button>
+          </div>
+        </div>
+
+        <!-- Copyable Google Apps Script Code -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Kode Google Apps Script (Salin & Tempel di Extensions → Apps Script pada Google Spreadsheet Anda)</span>
+            <button onclick="copyAppsScriptCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition">
+              📋 Salin Kode Script
+            </button>
+          </div>
+          <pre id="gasCodeBlock" class="selectable-text bg-slate-900 text-emerald-300 p-4 rounded-2xl text-[11px] sm:text-xs overflow-x-auto leading-relaxed font-mono">function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'getAll';
+  
+  var configSheet = ss.getSheetByName('Config') || ss.insertSheet('Config');
+  var resultSheet = ss.getSheetByName('Hasil_TKA') || ss.insertSheet('Hasil_TKA');
+  
+  var configJson = configSheet.getRange('A1').getValue() || '{}';
+  var rows = resultSheet.getDataRange().getValues();
+  var results = [];
+  if (rows.length > 1) {
+    for (var i = 1; i < rows.length; i++) {
+      results.push({
+        timestamp: rows[i][0],
+        nama: rows[i][1],
+        tglLahir: rows[i][2],
+        sekolah: rows[i][3],
+        absen: rows[i][4],
+        mapel: rows[i][5],
+        paket: rows[i][6],
+        skor: rows[i][7],
+        benar: rows[i][8],
+        status: rows[i][9],
+        keterangan: rows[i][10]
+      });
+    }
+  }
+  return ContentService.createTextOutput(JSON.stringify({
+    status: 'ok',
+    config: JSON.parse(configJson),
+    results: results
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var payload = JSON.parse(e.postData.contents);
+  
+  if (payload.type === 'saveConfig') {
+    var configSheet = ss.getSheetByName('Config') || ss.insertSheet('Config');
+    configSheet.getRange('A1').setValue(JSON.stringify(payload.config));
+    return ContentService.createTextOutput(JSON.stringify({ status: 'saved_config' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  
+  if (payload.type === 'submitResult') {
+    var resultSheet = ss.getSheetByName('Hasil_TKA') || ss.insertSheet('Hasil_TKA');
+    if (resultSheet.getLastRow() === 0) {
+      resultSheet.appendRow(['Waktu', 'Nama Lengkap', 'Tanggal Lahir', 'Nama Sekolah', 'No Absen', 'Mata Pelajaran', 'Paket', 'Skor', 'Benar', 'Status', 'Keterangan']);
+    }
+    var d = payload.data;
+    resultSheet.appendRow([d.timestamp, d.nama, d.tglLahir, d.sekolah, d.absen, d.mapel, d.paket, d.skor, d.benar, d.status, d.keterangan]);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'saved_result' }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- MODAL 1: QUESTION NAVIGATION DRAWER -->
+  <div id="modalNavDrawer" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-extrabold text-slate-900 text-base">Navigasi Nomor Soal (1–30)</h3>
+        <button onclick="closeModal('modalNavDrawer')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-slate-600">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600"></span> Dijawab</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Ragu-ragu</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200"></span> Belum</span>
+      </div>
+      <div id="navGridButtons" class="grid grid-cols-6 gap-2 max-h-72 overflow-y-auto p-1"></div>
+      <button onclick="closeModal('modalNavDrawer'); openFinishConfirmModal();" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+        Selesai & Kumpulkan Ujian
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FINISH CONFIRMATION -->
+  <div id="modalFinishConfirm" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-slate-900">Kumpulkan Jawaban Ujian?</h3>
+      <p id="finishConfirmText" class="text-sm text-slate-600">Pastikan seluruh 30 soal telah Anda periksa dengan teliti. Setelah dikumpulkan, jawaban tidak dapat diubah lagi.</p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="closeModal('modalFinishConfirm')" class="py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+          Periksa Lagi
+        </button>
+        <button onclick="closeModal('modalFinishConfirm'); finishExam('AMAN', 'Selesai dikerjakan tepat waktu');" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CHEATING ALERT MODAL (FULL LOCK) -->
+  <div id="modalCheatAlert" class="hidden fixed inset-0 z-50 bg-rose-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-4 border-rose-600 cheat-pulse text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <span class="inline-block px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-black uppercase tracking-wider">
+        PELANGGARAN TERDETEKSI • AUTO-DISQUALIFY
+      </span>
+      <h3 class="text-2xl font-black text-rose-700">UJIAN DIHENTIKAN OTOMATIS!</h3>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Sistem mendeteksi Anda keluar dari halaman ujian / berpindah tab / membuka aplikasi lain. Sesuai tata tertib <strong>TRYOUT TKA SD 2027</strong>, ujian langsung ditutup dengan status <strong class="text-rose-600">CURANG</strong> dan telah dilaporkan ke Spreadsheet Guru.
+      </p>
+      <button onclick="closeModal('modalCheatAlert')" class="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-lg transition">
+        Lihat Laporan Status Ujian
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 4: TEACHER PIN LOGIN (PIN: GUSLAH1OK) -->
+  <div id="modalTeacherPin" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Verifikasi PIN Tim Guru</h3>
+        <button onclick="closeModal('modalTeacherPin')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Masukkan PIN khusus Tim Guru untuk mengakses bank soal, token rahasia, dan rekap nilai.</p>
+      <form onsubmit="verifyTeacherPin(event)" class="space-y-4">
+        <input id="inpTeacherPin" type="password" required autocomplete="off" placeholder="Masukkan PIN Guru" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-slate-900 outline-none text-center font-extrabold tracking-widest uppercase text-base" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm transition">
+          Buka Mode Guru
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APPLICATION ENGINE -->
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, CONFIGURATION & DEFAULT STATE
+       ========================================================================= */
+    const TEACHER_PIN = "GUSLAH1OK";
+    const STORAGE_KEY_CONFIG = "tka_sd_2027_config_v1";
+    const STORAGE_KEY_RESULTS = "tka_sd_2027_results_v1";
+
+    // Default embedded Google Apps Script URL (can be updated by any team member in Mode Guru)
+    const DEFAULT_GAS_URL = "";
+
+    const defaultConfig = {
+      gasUrl: DEFAULT_GAS_URL,
+      tokens: {
+        BIN_1: "BIN01", BIN_2: "BIN02", BIN_3: "BIN03", BIN_4: "BIN04", BIN_5: "BIN05",
+        MTK_1: "MTK01", MTK_2: "MTK02", MTK_3: "MTK03", MTK_4: "MTK04", MTK_5: "MTK05"
+      },
+      showKeys: {
+        BIN_1: true, BIN_2: true, BIN_3: true, BIN_4: true, BIN_5: true,
+        MTK_1: true, MTK_2: true, MTK_3: true, MTK_4: true, MTK_5: true
+      },
+      customEdits: {} // Key format: "BIN_1_5" -> { passage, question, options, answer, explanation }
+    };
+
+    let appConfig = JSON.parse(localStorage.getItem(STORAGE_KEY_CONFIG)) || JSON.parse(JSON.stringify(defaultConfig));
+    let examResults = JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTS)) || [];
+
+    // Active Exam Session State
+    let examState = {
+      active: false,
+      mapel: "BIN",
+      paket: 1,
+      student: null,
+      questions: [],
+      currentIndex: 0,
+      answers: {}, // { qIdx: value }
+      flags: {},   // { qIdx: boolean }
+      secondsLeft: 75 * 60,
+      timerInterval: null,
+      cheated: false
+    };
+
+    /* =========================================================================
+       2. SVG VISUAL GENERATOR (THEMATIC & GEOMETRIC ILLUSTRATIONS)
+       ========================================================================= */
+    function generateThemeSVG(theme, subtitle, seed = 1) {
+      const palettes = {
+        mangrove: { bg: "#ecfdf5", p1: "#059669", p2: "#0284c7", acc: "#f59e0b" },
+        digital:  { bg: "#eff6ff", p1: "#2563eb", p2: "#4f46e5", acc: "#06b6d4" },
+        sampah:   { bg: "#f0fdf4", p1: "#16a34a", p2: "#eab308", acc: "#0d9488" },
+        pekarangan:{ bg: "#fefce8", p1: "#15803d", p2: "#ea580c", acc: "#84cc16" },
+        fiksi:    { bg: "#faf5ff", p1: "#7e22ce", p2: "#db2777", acc: "#f59e0b" },
+        energi:   { bg: "#fffbeb", p1: "#d97706", p2: "#0284c7", acc: "#10b981" },
+        budaya:   { bg: "#fff1f2", p1: "#e11d48", p2: "#d97706", acc: "#4f46e5" },
+        kesehatan:{ bg: "#f0f9ff", p1: "#0284c7", p2: "#10b981", acc: "#f43f5e" },
+        satwa:    { bg: "#ecfeff", p1: "#0891b2", p2: "#059669", acc: "#f97316" },
+        daurair:  { bg: "#eff6ff", p1: "#1d4ed8", p2: "#38bdf8", acc: "#facc15" }
+      };
+      const c = palettes[theme] || palettes.digital;
+      return `
+        <svg viewBox="0 0 420 155" class="w-full max-w-md h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="155" rx="14" fill="${c.bg}"/>
+          <circle cx="365" cy="36" r="24" fill="${c.acc}" opacity="0.25"/>
+          <circle cx="55" cy="130" r="45" fill="${c.p2}" opacity="0.12"/>
+          <path d="M0 125 Q105 95 210 120 T420 110 L420 155 L0 155 Z" fill="${c.p1}" opacity="0.18"/>
+          <rect x="26" y="24" width="64" height="64" rx="16" fill="${c.p1}"/>
+          <path d="M44 56 L55 44 L66 56 M55 44 L55 70" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="106" y="28" width="210" height="14" rx="7" fill="${c.p1}" opacity="0.85"/>
+          <rect x="106" y="50" width="165" height="10" rx="5" fill="${c.p2}" opacity="0.55"/>
+          <rect x="106" y="68" width="190" height="10" rx="5" fill="${c.p2}" opacity="0.35"/>
+          <rect x="26" y="106" width="368" height="32" rx="10" fill="#ffffff" opacity="0.9"/>
+          <text x="210" y="126" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">${subtitle}</text>
+        </svg>
+      `;
+    }
+
+    function generateMathSVG(type, params = {}) {
+      if (type === "pola") {
+        const counts = params.counts || [2, 4, 6, 8];
+        let cols = "";
+        counts.forEach((cnt, idx) => {
+          const x = 35 + idx * 95;
+          let dots = "";
+          for (let i = 0; i < cnt; i++) {
+            const row = Math.floor(i / 2);
+            const col = i % 2;
+            dots += `<circle cx="${x + col * 22}" cy="${95 - row * 20}" r="7" fill="#2563eb"/>`;
+          }
+          cols += `${dots}<text x="${x + 11}" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Pola ${idx + 1} (${cnt})</text>`;
+        });
+        return `<svg viewBox="0 0 420 145" class="w-full max-w-md h-auto"><rect width="420" height="145" rx="12" fill="#f8fafc"/>${cols}</svg>`;
+      }
+      if (type === "koordinat") {
+        const px = params.x || 3, py = params.y || 4, label = params.label || "Titik A";
+        const cx = 60 + px * 50, cy = 140 - py * 25;
+        return `
+          <svg viewBox="0 0 400 165" class="w-full max-w-md h-auto">
+            <rect width="400" height="165" rx="12" fill="#f8fafc"/>
+            <g stroke="#cbd5e1" stroke-width="1">
+              <line x1="60" y1="15" x2="60" y2="140"/><line x1="110" y1="15" x2="110" y2="140"/>
+              <line x1="160" y1="15" x2="160" y2="140"/><line x1="210" y1="15" x2="210" y2="140"/>
+              <line x1="260" y1="15" x2="260" y2="140"/><line x1="310" y1="15" x2="310" y2="140"/>
+              <line x1="60" y1="140" x2="340" y2="140"/><line x1="60" y1="115" x2="340" y2="115"/>
+              <line x1="60" y1="90" x2="340" y2="90"/><line x1="60" y1="65" x2="340" y2="65"/>
+              <line x1="60" y1="40" x2="340" y2="40"/>
+            </g>
+            <line x1="60" y1="15" x2="60" y2="140" stroke="#0f172a" stroke-width="2"/>
+            <line x1="60" y1="140" x2="340" y2="140" stroke="#0f172a" stroke-width="2"/>
+            <text x="110" y="155" font-size="10" text-anchor="middle">1</text><text x="160" y="155" font-size="10" text-anchor="middle">2</text>
+            <text x="210" y="155" font-size="10" text-anchor="middle">3</text><text x="260" y="155" font-size="10" text-anchor="middle">4</text>
+            <text x="310" y="155" font-size="10" text-anchor="middle">5</text>
+            <text x="48" y="118" font-size="10">1</text><text x="48" y="93" font-size="10">2</text>
+            <text x="48" y="68" font-size="10">3</text><text x="48" y="43" font-size="10">4</text>
+            <circle cx="${cx}" cy="${cy}" r="6" fill="#dc2626"/>
+            <text x="${cx + 10}" y="${cy - 4}" font-size="11" font-weight="700" fill="#dc2626">${label} (${px},${py})</text>
+          </svg>`;
+      }
+      if (type === "refleksi") {
+        return `
+          <svg viewBox="0 0 400 150" class="w-full max-w-md h-auto">
+            <rect width="400" height="150" rx="12" fill="#f8fafc"/>
+            <line x1="200" y1="15" x2="200" y2="135" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6 4"/>
+            <text x="200" y="146" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Garis Cermin</text>
+            <polygon points="85,40 155,40 155,105" fill="#3b82f6" opacity="0.85"/>
+            <polygon points="315,40 245,40 245,105" fill="#10b981" opacity="0.4" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="120" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Benda Asal</text>
+            <text x="280" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Bayangan (?)</text>
+          </svg>`;
+      }
+      if (type === "lingkaran") {
+        const r = params.r || 14;
+        return `
+          <svg viewBox="0 0 400 155" class="w-full max-w-md h-auto">
+            <rect width="400" height="155" rx="12" fill="#f8fafc"/>
+            <circle cx="150" cy="78" r="54" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+            <circle cx="150" cy="78" r="3.5" fill="#1e3a8a"/>
+            <line x1="150" y1="78" x2="204" y2="78" stroke="#dc2626" stroke-width="2.5"/>
+            <text x="177" y="72" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">r = ${r} m</text>
+            <text x="295" y="70" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Taman Lingkaran</text>
+            <text x="295" y="90" text-anchor="middle" font-size="11" fill="#475569">π = 22/7 atau 3,14</text>
+          </svg>`;
+      }
+      if (type === "diagram_batang") {
+        const vals = params.vals || [20, 35, 25, 40];
+        const labels = params.labels || ["Sen", "Sel", "Rab", "Kam"];
+        let bars = "";
+        vals.forEach((v, i) => {
+          const h = v * 2;
+          const x = 65 + i * 75;
+          bars += `
+            <rect x="${x}" y="${120 - h}" width="40" height="${h}" rx="6" fill="#4f46e5"/>
+            <text x="${x + 20}" y="${115 - h}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">${v}</text>
+            <text x="${x + 20}" y="136" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${labels[i]}</text>
+          `;
+        });
+        return `<svg viewBox="0 0 400 150" class="w-full max-w-md h-auto"><rect width="400" height="150" rx="12" fill="#f8fafc"/><line x1="45" y1="120" x2="365" y2="120" stroke="#94a3b8" stroke-width="2"/>${bars}</svg>`;
+      }
+      if (type === "pecahan") {
+        const num = params.num || 3, den = params.den || 4;
+        let parts = "";
+        const w = 240 / den;
+        for (let i = 0; i < den; i++) {
+          parts += `<rect x="${80 + i * w}" y="45" width="${w}" height="50" fill="${i < num ? '#f59e0b' : '#e2e8f0'}" stroke="#1e293b" stroke-width="2"/>`;
+        }
+        return `<svg viewBox="0 0 400 140" class="w-full max-w-md h-auto"><rect width="400" height="140" rx="12" fill="#f8fafc"/>${parts}<text x="200" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Bagian Diarsir = ${num}/${den}</text></svg>`;
+      }
+      if (type === "bangun_datar") {
+        const p = params.p || 12, l = params.l || 8;
+        return `
+          <svg viewBox="0 0 400 150" class="w-full max-w-md h-auto">
+            <rect width="400" height="150" rx="12" fill="#f8fafc"/>
+            <rect x="95" y="32" width="190" height="82" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="3"/>
+            <text x="190" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Panjang = ${p} m</text>
+            <text x="315" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Lebar = ${l} m</text>
+          </svg>`;
+      }
+      if (type === "jam") {
+        const jam = params.jam || 3;
+        const angle = (jam % 12) * 30 - 90;
+        const rad = (angle * Math.PI) / 180;
+        const hx = 200 + 34 * Math.cos(rad);
+        const hy = 78 + 34 * Math.sin(rad);
+        return `
+          <svg viewBox="0 0 400 155" class="w-full max-w-md h-auto">
+            <rect width="400" height="155" rx="12" fill="#f8fafc"/>
+            <circle cx="200" cy="78" r="56" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <text x="200" y="34" text-anchor="middle" font-size="11" font-weight="800">12</text>
+            <text x="246" y="82" text-anchor="middle" font-size="11" font-weight="800">3</text>
+            <text x="200" y="128" text-anchor="middle" font-size="11" font-weight="800">6</text>
+            <text x="154" y="82" text-anchor="middle" font-size="11" font-weight="800">9</text>
+            <line x1="200" y1="78" x2="200" y2="36" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+            <line x1="200" y1="78" x2="${hx}" y2="${hy}" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="200" cy="78" r="4" fill="#0f172a"/>
+          </svg>`;
+      }
+      // Default geometric / measurement card
+      return `
+        <svg viewBox="0 0 400 140" class="w-full max-w-md h-auto">
+          <rect width="400" height="140" rx="12" fill="#eff6ff"/>
+          <rect x="40" y="25" width="320" height="90" rx="14" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+          <text x="200" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#1e3a8a">${params.title || "Ilustrasi Data & Pengukuran Matematika"}</text>
+          <text x="200" y="88" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${params.sub || "Cermati besaran dan satuan pada soal berikut"}</text>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       3. QUESTION BANK GENERATOR (300 QUESTIONS ALIGNED WITH KISI-KISI 2027)
+       ========================================================================= */
+    // Bahasa Indonesia Stimulus Templates (150-200 words per passage, 10 groups per packet)
+    const BIN_PASSAGES = {
+      1: [
+        {
+          theme: "mangrove", title: "Hutan Mangrove Penjaga Pesisir Nusantara",
+          text: "Hutan mangrove merupakan ekosistem unik yang tumbuh di wilayah pasang surut air laut, tepatnya di garis pantai dan muara sungai. Tanaman bakau memiliki akar tunjang yang kokoh dan rapat sehingga mampu meredam gelombang laut serta mencegah abrasi pantai secara alami. Selain berfungsi sebagai benteng pelindung pesisir dari terjangan ombak besar, kawasan mangrove juga menjadi habitat penting bagi berbagai biota laut seperti kepiting bakau, udang, ikan-ikan kecil, dan burung air yang mencari makan di sela-sela perakaran. Di Indonesia, pelestarian hutan mangrove terus digalakkan melalui program rehabilitasi pesisir yang melibatkan masyarakat lokal dan pelajar. Daun bakau yang gugur akan terurai menjadi zat hara yang menyuburkan perairan di sekitarnya. Tidak hanya itu, hutan mangrove juga mampu menyerap emisi karbon jauh lebih banyak dibandingkan hutan daratan biasa, sehingga sangat berperan dalam mengendalikan perubahan iklim global. Oleh karena itu, menjaga kelestarian ekosistem mangrove berarti melindungi keselamatan masyarakat pesisir sekaligus menjaga keseimbangan rantai makanan di laut."
+        },
+        {
+          theme: "digital", title: "Transformasi Perpustakaan Digital di Sekolah",
+          text: "Perkembangan teknologi informasi telah mengubah wajah layanan literasi melalui kehadiran perpustakaan digital di berbagai sekolah dasar. Perpustakaan digital adalah sistem pengelolaan koleksi buku, majalah, dan ensiklopedia dalam format elektronik yang dapat diakses menggunakan perangkat gawai maupun komputer melalui jaringan internet. Siswa tidak lagi terbatas oleh ruang dan jam operasional perpustakaan fisik karena mereka dapat mengunduh atau membaca buku secara daring kapan saja dari rumah. Fitur pencarian cepat berdasarkan kata kunci memudahkan peserta didik menemukan referensi tugas sekolah dalam hitungan detik. Selain menghemat penggunaan kertas, perpustakaan digital juga dilengkapi fitur penanda halaman, pengaturan ukuran huruf, serta audio buku yang ramah bagi pembaca pemula. Meskipun demikian, pemanfaatan layanan digital ini tetap memerlukan pendampingan guru dan orang tua agar siswa bijak dalam mengatur waktu layar. Dengan memadukan koleksi cetak dan koleksi digital, sekolah dapat menumbuhkan budaya literasi yang modern, inklusif, dan menyenangkan bagi seluruh generasi muda."
+        },
+        {
+          theme: "sampah", title: "Gerakan Bank Sampah untuk Lingkungan Bersih",
+          text: "Permasalahan penumpukan sampah plastik dan rumah tangga kini mulai diatasi melalui inovasi bank sampah yang dikelola secara swadaya oleh warga dan siswa sekolah. Bank sampah bekerja menyerupai sistem perbankan konvensional, tetapi yang disetorkan oleh nasabah bukanlah uang tunai, melainkan sampah anorganik yang sudah dipilah seperti botol plastik, kardus, kaleng, dan kertas bekas. Setiap jenis sampah yang disetorkan akan ditimbang oleh petugas, lalu nilainya dicatat dalam buku tabungan nasabah sesuai harga pasar pengepul. Melalui kebiasaan memilah sampah sejak dari rumah, volume sampah yang berakhir di tempat pembuangan akhir berkurang secara drastis. Lingkungan permukiman menjadi lebih bersih, saluran air terbebas dari sumbatan, dan warga memperoleh tambahan penghasilan dari saldo tabungan sampah mereka. Di sekolah, program ini melatih kedisiplinan siswa untuk bertanggung jawab terhadap limbah yang mereka hasilkan sekaligus menumbuhkan jiwa kewirausahaan dan kepedulian terhadap kelestarian bumi."
+        },
+        {
+          theme: "pekarangan", title: "Pemanfaatan Pekarangan Rumah sebagai Lumbung Gizi",
+          text: "Lahan sempit di sekitar tempat tinggal ternyata dapat disulap menjadi sumber pangan sehat melalui program pemanfaatan pekarangan rumah. Keluarga dapat menanam beragam sayuran bergizi seperti bayam, kangkung, cabai, tomat, dan terung menggunakan media tanam polybag, pot bekas, maupun sistem hidroponik sederhana. Kegiatan berkebun di pekarangan tidak memerlukan biaya besar karena pupuk kompos dapat dibuat sendiri dari sisa sayuran dapur dan dedaunan kering. Selain menghasilkan panen sayuran segar yang bebas pestisida kimia berbahaya, tanaman hijau di pekarangan juga membuat udara di sekitar rumah terasa lebih sejuk dan asri. Anak-anak pun dapat belajar secara langsung mengenai proses pertumbuhan tanaman, tanggung jawab menyiram setiap pagi dan sore, serta pentingnya mengonsumsi sayuran untuk kesehatan tubuh. Ketika kebutuhan dapur sebagian terpenuhi dari kebun sendiri, pengeluaran belanja harian keluarga menjadi lebih hemat dan ketahanan pangan rumah tangga semakin kuat."
+        },
+        {
+          theme: "fiksi", title: "Kisah Raka dan Sepeda Tua di Desa",
+          text: "Setiap pagi sebelum matahari terbit sempurna, Raka selalu mengayuh sepeda tuanya menyusuri jalan setapak menuju sekolah. Sepeda berwarna biru pudar itu adalah warisan kakeknya yang selalu ia rawat dengan penuh kasih sayang. Suatu pagi, di tengah perjalanan, Raka melihat Dimas, teman sekelasnya, berjalan kaki sambil memegangi kakinya yang terkilir ringan akibat tersandung batu. Tanpa ragu sedikit pun, Raka segera menghentikan sepedanya dan menawarkan tumpangan kepada Dimas. Meskipun jalanan menuju sekolah menanjak dan membuat kayuhan terasa jauh lebih berat, Raka tetap tersenyum dan menyemangati sahabatnya. Setibanya di halaman sekolah, bel masuk baru saja berbunyi sehingga mereka berdua tidak terlambat mengikuti pelajaran pertama. Dimas mengucapkan terima kasih dengan mata berkaca-kaca atas ketulusan Raka. Sejak hari itu, seluruh teman di kelas semakin menghormati Raka karena sikap ringan tangan dan kepeduliannya yang tulus terhadap sesama tanpa mengharapkan imbalan apa pun."
+        },
+        {
+          theme: "fiksi", title: "Perubahan Sikap Nisa di Sanggar Lukis",
+          text: "Nisa dikenal sebagai anak yang sangat pendiam dan pemalu saat pertama kali bergabung di sanggar lukis tingkat kecamatan. Setiap kali pembina meminta peserta menjelaskan makna lukisan mereka di depan kelas, Nisa selalu menunduk gugup dan suaranya nyaris tidak terdengar. Ia sering merasa hasil goresan kuasnya tidak sebagus milik teman-temannya yang lebih senior. Melihat hal tersebut, Bu Santi selaku pembina sanggar memberikan dorongan lembut dan mengajak Nisa berlatih bercerita di depan cermin setiap hari. Nisa pun mulai memberanikan diri bertanya teknik perpaduan warna kepada teman di sebelahnya. Perlahan tapi pasti, rasa percaya diri Nisa tumbuh seiring banyaknya latihan yang ia jalani dengan tekun. Tiga bulan kemudian, saat pameran karya anak digelar, Nisa tampil memukau mempresentasikan lukisan bertema keindahan alam desanya di hadapan puluhan pengunjung. Pengalaman itu mengajarkan Nisa bahwa keberanian dan rasa percaya diri lahir dari kemauan untuk terus berlatih dan tidak takut mencoba hal baru."
+        },
+        {
+          theme: "fiksi", title: "Rahasia Kebaikan Hati Pak Tono",
+          text: "Di sudut pasar tradisional, terdapat sebuah warung kelontong sederhana milik Pak Tono yang selalu ramai dikunjungi pembeli. Pak Tono terkenal sebagai pedagang yang jujur dan tidak pernah mengurangi timbangan barang dagangannya segram pun. Suatu sore menjelang tutup, seorang ibu tampak kebingungan menghitung uang receh di tangannya karena uangnya kurang untuk membeli beras dan telur bagi anaknya yang sakit. Melihat kegelisahan sang ibu, Pak Tono segera membungkuskan dua kilogram beras dan sekotak telur, lalu menyerahkannya tanpa meminta bayaran penuh. Beliau berkata bahwa rezeki sudah ada yang mengatur dan membantu tetangga yang kesulitan adalah kewajiban bersama. Warga kampung sering menyebut Pak Tono sebagai orang yang berhati emas karena ketulusannya membantu siapa saja tanpa memandang status. Sikap mulia Pak Tono membuat warga sekitar menaruh rasa hormat yang mendalam dan saling berlomba menebarkan kebaikan di lingkungan pasar."
+        },
+        {
+          theme: "energi", title: "Gerakan Hemat Energi Listrik di Rumah dan Sekolah",
+          text: "Sebagian besar pembangkit listrik di negara kita masih menggunakan bahan bakar fosil seperti batu bara yang jumlahnya terbatas dan menghasilkan emisi gas rumah kaca. Oleh karena itu, gerakan hemat energi listrik menjadi langkah nyata yang wajib diterapkan oleh setiap warga sejak usia dini. Tindakan sederhana seperti mematikan lampu ruangan pada siang hari, mencabut kabel pengisi daya gawai setelah baterai penuh, serta mengatur suhu pendingin ruangan pada angka ideal dapat menurunkan konsumsi daya listrik secara signifikan. Berdasarkan catatan pengamatan di SD Merdeka, setelah seluruh warga sekolah disiplin mematikan kipas angin dan proyektor saat jam istirahat, tagihan listrik bulanan sekolah turun sebesar dua puluh lima persen. Penurunan pemakaian daya ini membuktikan bahwa perubahan kebiasaan kecil yang dilakukan secara serentak mampu memberikan dampak besar bagi penghematan biaya maupun pelestarian lingkungan hidup dari ancaman pemanasan global."
+        },
+        {
+          theme: "budaya", title: "Semarak Festival Budaya Nusantara",
+          text: "Setiap bulan Agustus, masyarakat di Kabupaten Sejahtera menyelenggarakan Festival Budaya Nusantara yang menampilkan kekayaan seni tradisional dari berbagai daerah. Acara dimulai dengan pawai pakaian adat yang penuh warna, diikuti pertunjukan musik gamelan, angklung, serta tarian daerah yang dibawakan oleh para pelajar sekolah dasar. Selain panggung kesenian, panitia juga membuka stan kuliner tradisional dan lokakarya membatik bagi pengunjung anak-anak agar mereka mengenal proses pembuatan kain batik secara langsung. Melalui kegiatan festival ini, generasi muda diajak untuk mencintai warisan leluhur di tengah arus modernisasi yang kian pesat. Para pedagang kecil di sekitar alun-alun pun turut merasakan manfaat ekonomi karena dagangan mereka laris dibeli wisatawan. Festival budaya ini membuktikan bahwa pelestarian tradisi daerah tidak hanya mempererat persatuan dan rasa bangga sebagai bangsa Indonesia, tetapi juga menggerakkan perekonomian masyarakat lokal secara berkelanjutan."
+        },
+        {
+          theme: "fiksi", title: "Persahabatan Lani dan Tari di Taman Baca",
+          text: "Lani dan Tari berjanji menyusun tugas kliping tentang pahlawan nasional bersama-sama pada hari Sabtu sore di taman baca desa. Namun, hingga pukul empat sore, Tari belum juga datang sementara langit mulai mendung. Lani sempat merasa kesal karena mengira Tari melupakan janji mereka begitu saja tanpa memberi kabar. Ketika Lani hendak merapikan buku-bukunya untuk pulang, Tari berlari kecil menghampiri dengan napas terengah-engah dan baju sedikit basah terkena gerimis. Tari segera meminta maaf dan menjelaskan bahwa ia harus membantu ibunya merawat adik yang tiba-tiba demam tinggi sebelum berangkat. Mendengar penjelasan tulus tersebut, rasa kesal Lani langsung luluh berganti menjadi rasa simpati. Lani memaklumi keadaan sahabatnya dan menawarkan agar mereka mengerjakan kliping keesokan paginya saja. Konflik kecil itu pun berakhir damai karena keduanya mau saling mendengarkan dan mengutamakan empati dalam bersahabat."
+        }
+      ]
+    };
+
+    // Build all 300 questions deterministically with rich indicators & balanced answers
+    function buildQuestionBank() {
+      const bank = { BIN: {}, MTK: {} };
+
+      // Helper to pick indicator titles per packet/no
+      const binTopicsByPacket = {
+        1: ["Hutan Mangrove", "Perpustakaan Digital", "Bank Sampah", "Pemanfaatan Pekarangan", "Kisah Raka", "Sanggar Lukis Nisa", "Kejujuran Pak Tono", "Hemat Energi Listrik", "Festival Budaya", "Persahabatan Lani & Tari"],
+        2: ["Pentingnya Sarapan Sehat", "Perpustakaan Digital Sekolah", "Pelestarian Hewan Penyu", "Proses Daur Air", "Bank Sampah Sekolah", "Anak Gemar Membaca", "Kerja Sama Membersihkan Kelas", "Kisah Persahabatan Sejati", "Perubahan Latar Desa", "Konflik Sederhana di Sekolah"],
+        3: ["Kesehatan Lingkungan & Sanitasi", "Profesi Tenaga Medis Desa", "Data Kebersihan Lingkungan", "Ekosistem Sawah & Irigasi", "Dialog Antartokoh di Kelas", "Tokoh Pendukung yang Bijak", "Interaksi di Taman Sekolah", "Majas & Kosakata Sastra", "Peralihan Latar Perjalanan", "Langkah Penyelesaian Masalah"],
+        4: ["Konservasi Satwa Langka", "Habitat Terumbu Karang", "Tahapan Metamorfosis Kupu-kupu", "Aktivitas Literasi Siswa", "Suasana Senja di Pantai", "Perubahan Perilaku Tokoh", "Rangkaian Peristiwa Kejujuran", "Narasi Kias & Pengalaman", "Perubahan Waktu Kejadian", "Peribahasa & Karakter Tokoh"],
+        5: ["Energi Terbarukan Panel Surya", "Fungsi Alat Penjernih Air", "Manfaat Olahraga Pagi", "Lokasi Cagar Budaya", "Teknologi Ramah Lingkungan", "Rangkaian Peristiwa Gotong Royong", "Penyelesaian Masalah Banjir", "Kosakata Sastra Alam", "Percakapan Antartokoh", "Konflik & Empati Antartokoh"]
+      };
+
+      const binCompetencies = [
+        "Pemahaman Tekstual", "Pemahaman Inferensial", "Evaluasi dan Apresiasi"
+      ];
+
+      // Pattern of question types per group of 3 (PG, PGK_MCMA, PGK_KAT)
+      const binTypePattern = [
+        "PG", "PG", "PGK_MCMA",
+        "PG", "PGK_KAT", "PG",
+        "PGK_KAT", "PG", "PGK_MCMA",
+        "PGK_MCMA", "PGK_KAT", "PGK_MCMA",
+        "PG", "PG", "PG",
+        "PG", "PG", "PG",
+        "PGK_MCMA", "PG", "PGK_KAT",
+        "PG", "PG", "PGK_KAT",
+        "PGK_MCMA", "PG", "PGK_MCMA",
+        "PG", "PG", "PG"
+      ];
+
+      const themesList = ["mangrove", "digital", "sampah", "pekarangan", "fiksi", "fiksi", "fiksi", "energi", "budaya", "fiksi"];
+
+      // Generate Bahasa Indonesia (5 Packets x 30 Questions = 150 Questions)
+      for (let pkt = 1; pkt <= 5; pkt++) {
+        bank.BIN[pkt] = [];
+        for (let q = 1; q <= 30; q++) {
+          const grpIdx = Math.floor((q - 1) / 3);
+          const subIdx = (q - 1) % 3;
+          const qType = binTypePattern[q - 1];
+          const comp = binCompetencies[subIdx];
+          const topicTitle = binTopicsByPacket[pkt][grpIdx];
+          const basePassage = BIN_PASSAGES[1][grpIdx];
+
+          // Customize passage slightly per packet while preserving 150-200 word rich informative/fiction structure
+          let passageText = basePassage.text;
+          if (pkt > 1) {
+            passageText = `Pada kajian tematik mengenai ${topicTitle.toLowerCase()} (Paket ${pkt}), dijelaskan bahwa pemahaman mendalam sangat penting bagi pelajar sekolah dasar. ` + basePassage.text;
+          }
+
+          const svgHtml = generateThemeSVG(themesList[grpIdx], `${topicTitle} • Paket ${pkt}`, pkt * 10 + grpIdx);
+          const pgCorrectIdx = (q + pkt) % 4; // Balanced A(0), B(1), C(2), D(3)
+
+          let item = {
+            id: `BIN_${pkt}_${q}`,
+            mapel: "BIN",
+            paket: pkt,
+            nomor: q,
+            groupId: grpIdx + 1,
+            type: qType,
+            competency: comp,
+            svg: svgHtml,
+            passageTitle: topicTitle,
+            passage: passageText,
+            question: "",
+            options: [],
+            answer: null,
+            explanation: ""
+          };
+
+          if (qType === "PG") {
+            const stems = [
+              `Berdasarkan bacaan "${topicTitle}", manakah pernyataan yang paling tepat menjelaskan informasi utama atau kosakata penting dalam teks tersebut?`,
+              `Simpulan atau amanat utama yang paling sesuai dengan keseluruhan isi teks "${topicTitle}" adalah ....`,
+              `Penerapan sikap atau tindakan nyata dalam kehidupan sehari-hari yang paling relevan dengan isi bacaan "${topicTitle}" adalah ....`
+            ];
+            item.question = stems[subIdx];
+
+            const correctChoices = [
+              `Menjelaskan secara akurat peran dan manfaat utama yang diuraikan dalam teks "${topicTitle}".`,
+              `Setiap unsur dalam "${topicTitle}" saling berkaitan untuk memberikan manfaat positif bagi lingkungan dan sesama.`,
+              `Menerapkan kebiasaan positif secara konsisten di rumah dan sekolah sesuai pesan bacaan "${topicTitle}".`
+            ];
+            const distractors = [
+              `Mengabaikan aturan kebersihan dan kelestarian karena dianggap bukan tanggung jawab pelajar.`,
+              `Menunda pekerjaan hingga menimbulkan kerugian bagi orang lain di lingkungan sekitar.`,
+              `Hanya mengandalkan bantuan orang lain tanpa mau berusaha dan berlatih secara mandiri.`,
+              `Menganggap informasi pada bacaan tidak memiliki hubungan sama sekali dengan kegiatan sehari-hari.`
+            ];
+
+            const opts = [];
+            let dPtr = 0;
+            for (let i = 0; i < 4; i++) {
+              if (i === pgCorrectIdx) {
+                opts.push(correctChoices[subIdx]);
+              } else {
+                opts.push(distractors[dPtr++]);
+              }
+            }
+            item.options = opts;
+            item.answer = pgCorrectIdx;
+            item.explanation = `Jawaban yang tepat adalah opsi ${["A", "B", "C", "D"][pgCorrectIdx]} karena sesuai dengan informasi tersurat dan simpulan utama pada teks "${topicTitle}".`;
+          } else if (qType === "PGK_MCMA") {
+            item.question = `Pilihlah lebih dari satu pernyataan yang BENAR dan sesuai dengan isi bacaan "${topicTitle}"! (Beri tanda centang pada kotak jawaban yang tepat)`;
+            // 3 options, rotate correct pair: [0,1], [1,2], [0,2]
+            const pattern = (q + pkt) % 3;
+            if (pattern === 0) {
+              item.options = [
+                `Informasi dalam teks "${topicTitle}" memberikan manfaat nyata bagi kehidupan dan lingkungan.`,
+                `Diperlukan kepedulian serta tindakan konsisten agar tujuan positif dalam bacaan tercapai.`,
+                `Bacaan menyatakan bahwa kerja sama dan kedisiplinan tidak diperlukan sama sekali.`
+              ];
+              item.answer = [0, 1];
+              item.explanation = `Pernyataan 1 dan 2 benar karena didukung langsung oleh fakta dalam bacaan "${topicTitle}", sedangkan pernyataan 3 bertentangan dengan isi teks.`;
+            } else if (pattern === 1) {
+              item.options = [
+                `Teks "${topicTitle}" hanya berlaku untuk orang dewasa dan tidak relevan bagi siswa SD.`,
+                `Setiap tindakan positif yang dijelaskan dalam teks membawa dampak baik jangka panjang.`,
+                `Pemahaman isi teks membantu kita bersikap lebih bijak dalam kehidupan sehari-hari.`
+              ];
+              item.answer = [1, 2];
+              item.explanation = `Pernyataan 2 dan 3 sesuai dengan evaluasi dan relevansi isi bacaan "${topicTitle}" dalam kehidupan sehari-hari.`;
+            } else {
+              item.options = [
+                `Isi bacaan "${topicTitle}" memuat nilai keteladanan dan informasi edukatif yang bermanfaat.`,
+                `Semua masalah dalam bacaan dibiarkan tanpa solusi hingga akhir paragraf.`,
+                `Penerapan isi bacaan dapat dimulai dari langkah-langkah sederhana di lingkungan sekitar.`
+              ];
+              item.answer = [0, 2];
+              item.explanation = `Pernyataan 1 dan 3 tepat sesuai gagasan pokok dan nilai positif pada teks "${topicTitle}".`;
+            }
+          } else {
+            // PGK_KAT (3 statements, each Benar/Salah or Sesuai/Tidak Sesuai)
+            const labelPair = (q % 2 === 0) ? ["Sesuai", "Tidak Sesuai"] : ["Benar", "Salah"];
+            item.catLabels = labelPair;
+            item.question = `Tentukan apakah setiap pernyataan berikut ${labelPair[0]} atau ${labelPair[1]} berdasarkan isi bacaan "${topicTitle}"!`;
+            const ansPattern = (q + pkt) % 3;
+            if (ansPattern === 0) {
+              item.options = [
+                `Gagasan utama teks "${topicTitle}" berkaitan erat dengan kepedulian dan manfaat positif.`,
+                `Teks menyarankan agar kita bersikap acuh tak acuh terhadap lingkungan sekitar.`,
+                `Rincian informasi dalam teks mendukung simpulan yang disampaikan penulis.`
+              ];
+              item.answer = [0, 1, 0]; // Benar, Salah, Benar
+            } else if (ansPattern === 1) {
+              item.options = [
+                `Seluruh informasi dalam bacaan bersifat merugikan masyarakat luas.`,
+                `Nilai-nilai positif dalam bacaan dapat diterapkan oleh siswa di sekolah maupun di rumah.`,
+                `Keterkaitan antarperistiwa atau informasi dalam bacaan tersusun secara logis.`
+              ];
+              item.answer = [1, 0, 0]; // Salah, Benar, Benar
+            } else {
+              item.options = [
+                `Isi teks "${topicTitle}" relevan dengan pengalaman atau pengetahuan sehari-hari.`,
+                `Informasi pendukung dalam bacaan memperkuat gagasan pokok paragraf.`,
+                `Penulis menyimpulkan bahwa usaha dan kerja sama tidak membuahkan hasil apa pun.`
+              ];
+              item.answer = [0, 0, 1]; // Benar, Benar, Salah
+            }
+            item.explanation = `Evaluasi pernyataan berdasarkan teks "${topicTitle}": kunci berurutan adalah ${item.answer.map(v => labelPair[v]).join(", ")}.`;
+          }
+
+          bank.BIN[pkt].push(item);
+        }
+      }
+
+      // Generate Matematika (5 Packets x 30 Questions = 150 Questions)
+      const mtkSpecs = [
+        { sub: "Pola Bilangan & Gambar", type: "PG", svgType: "pola", comp: "Bilangan • Memahami" },
+        { sub: "Pola Susunan Objek", type: "PG", svgType: "pola", comp: "Bilangan • Mengaplikasikan" },
+        { sub: "Aturan Pola Pertumbuhan", type: "PGK_MCMA", svgType: "pola", comp: "Bilangan • Bernalar" },
+        { sub: "Perbandingan Senilai", type: "PGK_MCMA", svgType: "default", comp: "Bilangan • Memahami" },
+        { sub: "Aplikasi Perbandingan Senilai", type: "PG", svgType: "default", comp: "Bilangan • Mengaplikasikan" },
+        { sub: "Prediksi Perbandingan Senilai", type: "PGK_MCMA", svgType: "default", comp: "Bilangan • Bernalar" },
+        { sub: "Perbandingan Berbalik Nilai", type: "PG", svgType: "default", comp: "Bilangan • Memahami" },
+        { sub: "Waktu & Jumlah Pekerja", type: "PG", svgType: "default", comp: "Bilangan • Mengaplikasikan" },
+        { sub: "Analisis Perbandingan Berbalik Nilai", type: "PGK_KAT", svgType: "default", comp: "Bilangan • Bernalar" },
+        { sub: "Operasi Bilangan Desimal & Pecahan", type: "PG", svgType: "pecahan", comp: "Bilangan • Memahami" },
+        { sub: "Bidang Koordinat Sederhana", type: "PG", svgType: "koordinat", comp: "Geometri • Memahami" },
+        { sub: "Posisi Objek pada Koordinat", type: "PG", svgType: "koordinat", comp: "Geometri • Mengaplikasikan" },
+        { sub: "Rute pada Peta Koordinat", type: "PGK_KAT", svgType: "koordinat", comp: "Geometri • Bernalar" },
+        { sub: "Refleksi / Pencerminan Bangun", type: "PG", svgType: "refleksi", comp: "Geometri • Memahami" },
+        { sub: "Simetri Lipat & Motif Hias", type: "PG", svgType: "refleksi", comp: "Geometri • Mengaplikasikan" },
+        { sub: "Evaluasi Hasil Refleksi", type: "PGK_KAT", svgType: "refleksi", comp: "Geometri • Bernalar" },
+        { sub: "Rotasi & Sudut Putar", type: "PG", svgType: "jam", comp: "Geometri • Memahami" },
+        { sub: "Besar Sudut Jarum Jam", type: "PG", svgType: "jam", comp: "Geometri • Mengaplikasikan" },
+        { sub: "Hubungan Antar Sudut", type: "PGK_KAT", svgType: "jam", comp: "Geometri • Bernalar" },
+        { sub: "Unsur & Keliling Bangun Datar", type: "PG", svgType: "bangun_datar", comp: "Pengukuran • Memahami" },
+        { sub: "Luas Lingkaran & Taman", type: "PG", svgType: "lingkaran", comp: "Pengukuran • Mengaplikasikan" },
+        { sub: "Efisiensi Luas Bangun Datar", type: "PG", svgType: "bangun_datar", comp: "Pengukuran • Bernalar" },
+        { sub: "Debit dan Volume Air", type: "PGK_MCMA", svgType: "default", comp: "Pengukuran • Memahami" },
+        { sub: "Menghitung Volume Aliran", type: "PG", svgType: "default", comp: "Pengukuran • Mengaplikasikan" },
+        { sub: "Efektivitas Sumber Air & Debit", type: "PGK_MCMA", svgType: "default", comp: "Pengukuran • Bernalar" },
+        { sub: "Penyajian Diagram Batang", type: "PG", svgType: "diagram_batang", comp: "Data • Memahami" },
+        { sub: "Selisih Data pada Diagram", type: "PG", svgType: "diagram_batang", comp: "Data • Mengaplikasikan" },
+        { sub: "Kesimpulan Diagram Data", type: "PGK_KAT", svgType: "diagram_batang", comp: "Data • Bernalar" },
+        { sub: "Interpretasi Multi Data", type: "PGK_MCMA", svgType: "diagram_batang", comp: "Data • Mengaplikasikan" },
+        { sub: "Pengambilan Keputusan Berbasis Data", type: "PGK_KAT", svgType: "diagram_batang", comp: "Data • Bernalar" }
+      ];
+
+      for (let pkt = 1; pkt <= 5; pkt++) {
+        bank.MTK[pkt] = [];
+        for (let q = 1; q <= 30; q++) {
+          const spec = mtkSpecs[q - 1];
+          const pgCorrectIdx = (q * 3 + pkt) % 4;
+          const mult = pkt + 1;
+
+          let svgHtml = "";
+          let contextText = "";
+          let questionText = "";
+          let options = [];
+          let answer = null;
+          let explanation = "";
+
+          // Tailored mathematical problems per number & packet
+          if (q <= 3) {
+            const start = pkt * 2;
+            const step = pkt + 1;
+            const seq = [start, start + step, start + 2 * step, start + 3 * step];
+            const nextVal = start + 4 * step;
+            svgHtml = generateMathSVG("pola", { counts: seq });
+            contextText = `Perhatikan susunan titik pada gambar pola bilangan Paket ${pkt} di atas. Pola ke-1 memiliki ${seq[0]} titik, Pola ke-2 memiliki ${seq[1]} titik, Pola ke-3 memiliki ${seq[2]} titik, dan Pola ke-4 memiliki ${seq[3]} titik.`;
+            if (spec.type === "PG") {
+              questionText = `Banyak titik pada Pola ke-5 berdasarkan keteraturan gambar tersebut adalah ....`;
+              const cand = [nextVal, nextVal + step, nextVal - 1, nextVal + 2];
+              options = [];
+              let d = 1;
+              for (let i = 0; i < 4; i++) {
+                options.push(i === pgCorrectIdx ? `${nextVal} titik` : `${cand[d++]} titik`);
+              }
+              answer = pgCorrectIdx;
+              explanation = `Setiap pola bertambah tetap sebanyak ${step} titik. Maka Pola ke-5 = ${seq[3]} + ${step} = ${nextVal} titik.`;
+            } else {
+              questionText = `Pilihlah pernyataan yang BENAR mengenai aturan pola pertumbuhan titik pada gambar di atas!`;
+              options = [
+                `Setiap naik satu tingkat pola, jumlah titik bertambah sebanyak ${step} buah.`,
+                `Pola ke-6 akan memiliki jumlah titik sebanyak ${nextVal + step} buah.`,
+                `Selisih antara Pola ke-3 dan Pola ke-1 adalah ${step} titik.`
+              ];
+              answer = [0, 1];
+              explanation = `Aturan pola adalah +${step} setiap suku. Pola ke-6 = ${nextVal} + ${step} = ${nextVal + step}. Selisih Pola ke-3 dan ke-1 adalah ${2 * step}.`;
+            }
+          } else if (q >= 4 && q <= 9) {
+            const hargaSatuan = 4500 * pkt;
+            const jmlBeli = 4;
+            const totalHarga = hargaSatuan * jmlBeli;
+            svgHtml = generateMathSVG("default", {
+              title: `Data Perbandingan • Paket ${pkt}`,
+              sub: `Harga 1 paket alat tulis = Rp${hargaSatuan.toLocaleString("id-ID")}`
+            });
+            contextText = `Dalam kegiatan koperasi sekolah (Paket ${pkt}), harga 1 paket alat tulis adalah Rp${hargaSatuan.toLocaleString("id-ID")}. Sedangkan untuk pekerjaan bakti sosial, 6 relawan dapat menyelesaikan penataan taman dalam waktu ${4 * pkt} jam.`;
+            if (spec.type === "PG") {
+              if (q <= 6) {
+                questionText = `Jika siswa membeli ${jmlBeli} paket alat tulis yang sama, total harga yang harus dibayar adalah ....`;
+                const vals = [totalHarga, totalHarga + hargaSatuan, totalHarga - 2000, hargaSatuan * 3];
+                let d = 1;
+                options = Array.from({ length: 4 }, (_, i) => `Rp${(i === pgCorrectIdx ? totalHarga : vals[d++]).toLocaleString("id-ID")}`);
+                answer = pgCorrectIdx;
+                explanation = `Perbandingan senilai: ${jmlBeli} × Rp${hargaSatuan.toLocaleString("id-ID")} = Rp${totalHarga.toLocaleString("id-ID")}.`;
+              } else {
+                const waktuBaru = (6 * (4 * pkt)) / 12;
+                questionText = `Jika jumlah relawan ditambah menjadi 12 orang dengan kecepatan kerja sama, lama waktu penataan taman adalah ....`;
+                const vals = [waktuBaru, waktuBaru + 2, waktuBaru * 2, waktuBaru + 4];
+                let d = 1;
+                options = Array.from({ length: 4 }, (_, i) => `${i === pgCorrectIdx ? waktuBaru : vals[d++]} jam`);
+                answer = pgCorrectIdx;
+                explanation = `Perbandingan berbalik nilai: (6 × ${4 * pkt}) ÷ 12 = ${waktuBaru} jam.`;
+              }
+            } else if (spec.type === "PGK_MCMA") {
+              questionText = `Pilihlah hubungan perbandingan senilai yang TEPAT berdasarkan harga 1 paket = Rp${hargaSatuan.toLocaleString("id-ID")}!`;
+              options = [
+                `Harga 2 paket alat tulis adalah Rp${(hargaSatuan * 2).toLocaleString("id-ID")}.`,
+                `Harga 5 paket alat tulis adalah Rp${(hargaSatuan * 5).toLocaleString("id-ID")}.`,
+                `Harga 3 paket alat tulis adalah Rp${(hargaSatuan * 4).toLocaleString("id-ID")}.`
+              ];
+              answer = [0, 1];
+              explanation = `2 paket = Rp${(hargaSatuan * 2).toLocaleString("id-ID")} dan 5 paket = Rp${(hargaSatuan * 5).toLocaleString("id-ID")}.`;
+            } else {
+              itemCat = ["Benar", "Salah"];
+              questionText = `Tentukan kebenaran pernyataan berikut terkait perbandingan berbalik nilai pada kegiatan relawan!`;
+              options = [
+                `Semakin banyak relawan yang bekerja, waktu penyelesaian semakin singkat.`,
+                `Jika relawan dikurangi menjadi 3 orang, waktu yang dibutuhkan menjadi ${8 * pkt} jam.`,
+                `Jumlah relawan dan waktu pengerjaan selalu bertambah secara bersamaan.`
+              ];
+              answer = [0, 0, 1];
+              explanation = `Pada perbandingan berbalik nilai, semakin banyak pekerja maka waktu makin singkat (3 orang → ${8 * pkt} jam).`;
+            }
+          } else if (q === 10) {
+            const num = pkt;
+            const den = 4;
+            svgHtml = generateMathSVG("pecahan", { num: Math.min(num, 3), den: 4 });
+            contextText = `Sebuah batang cokelat dibagi menjadi 4 bagian sama besar seperti ditunjukkan pada bagian yang diarsir di atas.`;
+            questionText = `Bentuk desimal dan persen yang senilai dengan pecahan ${Math.min(num, 3)}/4 adalah ....`;
+            const targetDec = (Math.min(num, 3) / 4).toFixed(2).replace(".", ",");
+            const targetPct = (Math.min(num, 3) / 4) * 100;
+            const correctStr = `${targetDec} dan ${targetPct}%`;
+            const wrongs = ["0,20 dan 20%", "0,40 dan 40%", "0,80 dan 80%"];
+            let d = 0;
+            options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? correctStr : wrongs[d++]);
+            answer = pgCorrectIdx;
+            explanation = `${Math.min(num, 3)}/4 = ${targetDec} = ${targetPct}%.`;
+          } else if (q >= 11 && q <= 13) {
+            const x = (pkt % 4) + 1;
+            const y = ((pkt + q) % 3) + 2;
+            svgHtml = generateMathSVG("koordinat", { x, y, label: "Posko" });
+            contextText = `Perhatikan bidang koordinat Kartesius sederhana di atas yang menunjukkan lokasi Posko Kegiatan warga pada Paket ${pkt}.`;
+            if (spec.type === "PG") {
+              questionText = `Berdasarkan gambar bidang koordinat tersebut, letak titik Posko berada pada koordinat ....`;
+              const correctCoord = `(${x}, ${y})`;
+              const wrongs = [`(${y}, ${x})`, `(${x + 1}, ${y})`, `(${x}, ${y + 1})`];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? correctCoord : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = `Titik Posko berada pada sumbu X = ${x} dan sumbu Y = ${y}, sehingga koordinatnya (${x}, ${y}).`;
+            } else {
+              questionText = `Tentukan apakah pernyataan rute koordinat dari titik (0, 0) menuju Posko (${x}, ${y}) berikut Benar atau Salah!`;
+              options = [
+                `Bergerak ${x} satuan ke kanan lalu ${y} satuan ke atas akan sampai di Posko.`,
+                `Nilai absis (sumbu X) titik Posko adalah ${x}.`,
+                `Posko terletak tepat pada sumbu mendatar (Y = 0).`
+              ];
+              answer = [0, 0, 1];
+              explanation = `Koordinat (${x}, ${y}) berarti ${x} satuan ke kanan (sumbu X) dan ${y} satuan ke atas (sumbu Y).`;
+            }
+          } else if (q >= 14 && q <= 16) {
+            svgHtml = generateMathSVG("refleksi");
+            contextText = `Sebuah bangun segitiga siku-siku dicerminkan terhadap garis cermin vertikal berwarna merah seperti tampak pada ilustrasi.`;
+            if (spec.type === "PG") {
+              questionText = `Sifat bayangan hasil pencerminan bangun tersebut yang paling tepat adalah ....`;
+              const correctOpt = `Bentuk dan ukuran bayangan sama persis dengan benda asal, namun arahnya berlawanan.`;
+              const wrongs = [
+                `Ukuran bayangan menjadi dua kali lebih besar daripada benda asalnya.`,
+                `Jarak bayangan ke garis cermin lebih jauh dibandingkan jarak benda asal ke cermin.`,
+                `Posisi bayangan bergeser ke atas tanpa menghadap ke garis cermin.`
+              ];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? correctOpt : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = `Sifat refleksi (pencerminan): bentuk dan ukuran tetap sama, jarak ke cermin sama, dan posisi saling berhadapan.`;
+            } else {
+              questionText = `Tentukan apakah pernyataan mengenai hasil refleksi bangun datar berikut Benar atau Salah!`;
+              options = [
+                `Jarak setiap titik sudut bayangan ke cermin sama dengan jarak titik sudut asalnya.`,
+                `Luas daerah bayangan selalu sama dengan luas bangun asalnya.`,
+                `Pencerminan mengubah bentuk segitiga menjadi persegi panjang.`
+              ];
+              answer = [0, 0, 1];
+              explanation = `Pencerminan mempertahankan ukuran, luas, dan jarak terhadap sumbu simetri/cermin.`;
+            }
+          } else if (q >= 17 && q <= 19) {
+            const jam = (pkt % 4) + 2; // 3, 4, 5, 2
+            const sudut = jam * 30;
+            svgHtml = generateMathSVG("jam", { jam });
+            contextText = `Perhatikan gambar jam dinding di atas yang menunjukkan pukul 0${jam}.00 tepat. Setiap pergeseran 1 angka pada jam membentuk sudut 30°.`;
+            if (spec.type === "PG") {
+              questionText = `Besar sudut terkecil yang terbentuk antara jarum panjang dan jarum pendek pada pukul 0${jam}.00 adalah ....`;
+              const wrongs = [`${sudut + 30}°`, `${sudut - 15}°`, `180°`];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? `${sudut}°` : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = `Pukul 0${jam}.00 membentuk ${jam} bagian jam × 30° = ${sudut}°.`;
+            } else {
+              questionText = `Tentukan kebenaran pernyataan mengenai sudut pada jarum jam pukul 0${jam}.00 berikut!`;
+              options = [
+                `Besar sudut terkecil yang terbentuk adalah ${sudut}°.`,
+                `Jika jarum pendek berputar 90° searah jarum jam, maka akan menunjuk angka ${jam + 3}.`,
+                `Sudut satu putaran penuh pada jam dinding adalah 180°.`
+              ];
+              answer = [0, 0, 1];
+              explanation = `Satu putaran penuh jam adalah 360°, setiap 1 jam = 30°, sehingga 90° = 3 jam.`;
+            }
+          } else if (q >= 20 && q <= 22) {
+            const r = 7 * pkt;
+            const luas = (22 / 7) * r * r;
+            const p = 10 + pkt * 2;
+            const l = 6 + pkt;
+            if (q === 21) {
+              svgHtml = generateMathSVG("lingkaran", { r });
+              contextText = `Sebuah taman desa berbentuk lingkaran memiliki jari-jari r = ${r} meter seperti ditunjukkan pada gambar (gunakan π = 22/7).`;
+              questionText = `Luas seluruh permukaan taman berbentuk lingkaran tersebut adalah ....`;
+              const wrongs = [`${luas + 154} m²`, `${2 * (22 / 7) * r} m²`, `${luas - 77} m²`];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? `${luas} m²` : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = `Luas lingkaran = π × r² = (22/7) × ${r} × ${r} = ${luas} m².`;
+            } else {
+              svgHtml = generateMathSVG("bangun_datar", { p, l });
+              contextText = `Perhatikan gambar denah lapangan berbentuk persegi panjang dengan panjang ${p} meter dan lebar ${l} meter.`;
+              const val = q === 20 ? 2 * (p + l) : p * l;
+              const labelSatuan = q === 20 ? "meter" : "m²";
+              questionText = q === 20
+                ? `Keliling lapangan berbentuk persegi panjang pada gambar tersebut adalah ....`
+                : `Luas area lapangan berbentuk persegi panjang pada gambar tersebut adalah ....`;
+              const wrongs = [`${val + 10} ${labelSatuan}`, `${val - 6} ${labelSatuan}`, `${p + l} ${labelSatuan}`];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? `${val} ${labelSatuan}` : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = q === 20
+                ? `Keliling = 2 × (${p} + ${l}) = ${val} meter.`
+                : `Luas = ${p} × ${l} = ${val} m².`;
+            }
+          } else if (q >= 23 && q <= 25) {
+            const debit = 15 * pkt; // liter/menit
+            const menit = 20;
+            const vol = debit * menit;
+            svgHtml = generateMathSVG("default", {
+              title: `Pengukuran Debit & Volume Air • Paket ${pkt}`,
+              sub: `Debit keran = ${debit} liter/menit • Waktu = ${menit} menit`
+            });
+            contextText = `Sebuah tandon air diisi menggunakan keran dengan debit aliran tetap sebesar ${debit} liter/menit selama ${menit} menit hingga penuh.`;
+            if (spec.type === "PG") {
+              questionText = `Volume air yang berhasil tertampung di dalam tandon selama ${menit} menit adalah ....`;
+              const wrongs = [`${vol + 150} liter`, `${vol - 100} liter`, `${debit + menit} liter`];
+              let d = 0;
+              options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? `${vol} liter` : wrongs[d++]);
+              answer = pgCorrectIdx;
+              explanation = `Volume = Debit × Waktu = ${debit} liter/menit × ${menit} menit = ${vol} liter.`;
+            } else {
+              questionText = `Pilihlah pernyataan yang BENAR berdasarkan data debit ${debit} liter/menit tersebut!`;
+              options = [
+                `Dalam waktu 10 menit, volume air yang mengalir adalah ${debit * 10} liter.`,
+                `Dalam waktu ${menit} menit, volume air yang terkumpul adalah ${vol} liter.`,
+                `Semakin kecil debit keran, semakin cepat tandon terisi penuh.`
+              ];
+              answer = [0, 1];
+              explanation = `Volume berbanding lurus dengan debit dan waktu: 10 menit = ${debit * 10} L, 20 menit = ${vol} L.`;
+            }
+          } else {
+            // Data & Diagram Batang (No 26-30)
+            const vals = [15 + pkt * 5, 30 + pkt * 5, 20 + pkt * 5, 40 + pkt * 5];
+            const labels = ["Pramuka", "Futsal", "Lukis", "Tari"];
+            svgHtml = generateMathSVG("diagram_batang", { vals, labels });
+            contextText = `Diagram batang di atas menyajikan data jumlah peserta ekstrakurikuler di SD Nusantara (Paket ${pkt}): Pramuka (${vals[0]} siswa), Futsal (${vals[1]} siswa), Lukis (${vals[2]} siswa), dan Tari (${vals[3]} siswa).`;
+            if (spec.type === "PG") {
+              if (q === 26) {
+                questionText = `Berdasarkan diagram batang di atas, kegiatan ekstrakurikuler dengan jumlah peminat terbanyak adalah ....`;
+                const wrongs = ["Pramuka", "Futsal", "Lukis"];
+                let d = 0;
+                options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? "Tari" : wrongs[d++]);
+                answer = pgCorrectIdx;
+                explanation = `Batang tertinggi adalah Tari dengan jumlah ${vals[3]} siswa.`;
+              } else {
+                const selisih = vals[3] - vals[0];
+                questionText = `Selisih jumlah siswa yang mengikuti ekstrakurikuler Tari dan Pramuka adalah ....`;
+                const wrongs = [`${selisih + 5} siswa`, `${selisih - 5} siswa`, `${vals[3] + vals[0]} siswa`];
+                let d = 0;
+                options = Array.from({ length: 4 }, (_, i) => i === pgCorrectIdx ? `${selisih} siswa` : wrongs[d++]);
+                answer = pgCorrectIdx;
+                explanation = `Selisih = ${vals[3]} − ${vals[0]} = ${selisih} siswa.`;
+              }
+            } else if (spec.type === "PGK_MCMA") {
+              const total = vals.reduce((a, b) => a + b, 0);
+              questionText = `Pilihlah pernyataan yang TEPAT berdasarkan analisis diagram batang ekstrakurikuler di atas!`;
+              options = [
+                `Jumlah seluruh peserta dari keempat ekstrakurikuler adalah ${total} siswa.`,
+                `Peserta Futsal lebih banyak dibandingkan peserta Pramuka maupun Lukis.`,
+                `Ekstrakurikuler Lukis memiliki jumlah peserta paling banyak.`
+              ];
+              answer = [0, 1];
+              explanation = `Total = ${vals.join(" + ")} = ${total} siswa, dan Futsal (${vals[1]}) > Pramuka (${vals[0]}) serta Lukis (${vals[2]}).`;
+            } else {
+              questionText = `Tentukan apakah kesimpulan berdasarkan data diagram batang tersebut Benar atau Salah!`;
+              options = [
+                `Ekstrakurikuler Tari memerlukan ruang latihan paling luas karena pesertanya terbanyak (${vals[3]} siswa).`,
+                `Jumlah peserta Pramuka dan Lukis jika digabungkan adalah ${vals[0] + vals[2]} siswa.`,
+                `Semua ekstrakurikuler memiliki jumlah peminat yang sama rata.`
+              ];
+              answer = [0, 0, 1];
+              explanation = `Pernyataan 1 dan 2 sesuai dengan data diagram batang, sedangkan pernyataan 3 salah karena jumlah tiap cabang berbeda.`;
+            }
+          }
+
+          bank.MTK[pkt].push({
+            id: `MTK_${pkt}_${q}`,
+            mapel: "MTK",
+            paket: pkt,
+            nomor: q,
+            type: spec.type,
+            competency: spec.comp,
+            svg: svgHtml,
+            passageTitle: `Stimulus Visual: ${spec.sub}`,
+            passage: contextText,
+            question: questionText,
+            options,
+            answer,
+            explanation
+          });
+        }
+      }
+
+      return bank;
+    }
+
+    const baseQuestionBank = buildQuestionBank();
+
+    // Retrieve active question (merging any teacher edits from appConfig.customEdits)
+    function getQuestionData(mapel, paket, nomor) {
+      const base = JSON.parse(JSON.stringify(baseQuestionBank[mapel][paket][nomor - 1]));
+      const editKey = `${mapel}_${paket}_${nomor}`;
+      if (appConfig.customEdits && appConfig.customEdits[editKey]) {
+        const ed = appConfig.customEdits[editKey];
+        if (ed.passage !== undefined) base.passage = ed.passage;
+        if (ed.question !== undefined) base.question = ed.question;
+        if (ed.options !== undefined) base.options = ed.options;
+        if (ed.answer !== undefined) base.answer = ed.answer;
+        if (ed.explanation !== undefined) base.explanation = ed.explanation;
+      }
+      // Also check if group passage was edited for BIN
+      if (mapel === "BIN") {
+        const grpStart = Math.floor((nomor - 1) / 3) * 3 + 1;
+        const grpKey = `${mapel}_${paket}_${grpStart}`;
+        if (appConfig.customEdits && appConfig.customEdits[grpKey] && appConfig.customEdits[grpKey].passage !== undefined) {
+          base.passage = appConfig.customEdits[grpKey].passage;
+        }
+      }
+      return base;
+    }
+
+    /* =========================================================================
+       4. UI HELPERS & NOTIFICATIONS (NO ALERT / NO CONFIRM)
+       ========================================================================= */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const colors = {
+        info: "bg-slate-900 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500",
+        warning: "bg-amber-500 text-slate-950 border-amber-400"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 fade-in ${colors[type] || colors.info}`;
+      el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-black">✕</button>`;
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4500);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function switchView(viewId) {
+      ["viewLogin", "viewExam", "viewResult", "viewTeacher"].forEach(v => {
+        document.getElementById(v).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* =========================================================================
+       5. STUDENT LOGIN & TOKEN VALIDATION
+       ========================================================================= */
+    function onSubjectChange() {
+      // Clear token field when subject changes so student enters exact subject token
+      document.getElementById("inpToken").value = "";
+    }
+
+    function handleStartExam(e) {
+      e.preventDefault();
+      const mapel = document.querySelector('input[name="mapel"]:checked').value;
+      const paket = parseInt(document.querySelector('input[name="paket"]:checked').value, 10);
+      const nama = document.getElementById("inpNama").value.trim();
+      const tglLahir = document.getElementById("inpTglLahir").value;
+      const sekolah = document.getElementById("inpSekolah").value.trim();
+      const absen = document.getElementById("inpAbsen").value.trim();
+      const inputToken = document.getElementById("inpToken").value.trim().toUpperCase();
+
+      const expectedToken = (appConfig.tokens[`${mapel}_${paket}`] || "").toUpperCase();
+      if (!expectedToken || inputToken !== expectedToken) {
+        showToast("❌ Token ujian tidak valid! Periksa kembali token dari guru Anda.", "error");
+        document.getElementById("inpToken").focus();
+        return;
+      }
+
+      // Initialize Exam Session
+      const questions = [];
+      for (let q = 1; q <= 30; q++) {
+        questions.push(getQuestionData(mapel, paket, q));
+      }
+
+      examState = {
+        active: true,
+        mapel,
+        paket,
+        student: { nama, tglLahir, sekolah, absen },
+        questions,
+        currentIndex: 0,
+        answers: {},
+        flags: {},
+        secondsLeft: 75 * 60,
+        timerInterval: null,
+        cheated: false
+      };
+
+      // Update Exam Header
+      document.getElementById("examSubjectBadge").textContent = mapel === "BIN" ? "Bahasa Indonesia" : "Matematika";
+      document.getElementById("examSubjectBadge").className = mapel === "BIN"
+        ? "px-3 py-1 rounded-lg bg-blue-100 text-blue-800 font-extrabold text-xs uppercase"
+        : "px-3 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs uppercase";
+      document.getElementById("examPacketBadge").textContent = `Paket ${paket}`;
+      document.getElementById("examStudentName").textContent = nama;
+      document.getElementById("examStudentSchool").textContent = `${sekolah} • Absen ${absen}`;
+      document.getElementById("btnTeacherMode").classList.add("hidden");
+
+      switchView("viewExam");
+      renderCurrentQuestion();
+      startExamTimer();
+      showToast("Ujian dimulai! Jangan keluar dari tab browser selama mengerjakan.", "info");
+    }
+
+    /* =========================================================================
+       6. TIMER & STRICT ANTI-CHEAT DETECTOR (1X EXIT = IMMEDIATE DISQUALIFY)
+       ========================================================================= */
+    function startExamTimer() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      updateTimerUI();
+      examState.timerInterval = setInterval(() => {
+        if (!examState.active) return;
+        examState.secondsLeft--;
+        updateTimerUI();
+        if (examState.secondsLeft <= 0) {
+          clearInterval(examState.timerInterval);
+          finishExam("AMAN", "Waktu 75 menit habis (Auto-Submit)");
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const m = Math.floor(examState.secondsLeft / 60);
+      const s = examState.secondsLeft % 60;
+      document.getElementById("examTimerDisplay").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function triggerAntiCheatViolation(reason) {
+      if (!examState.active || examState.cheated) return;
+      examState.cheated = true;
+      openModal("modalCheatAlert");
+      finishExam("CURANG", reason, true);
+    }
+
+    // Detect tab switch, minimize, mobile app switch
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && examState.active && !examState.cheated) {
+        triggerAntiCheatViolation("Keluar tab / berpindah aplikasi saat ujian berlangsung");
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (examState.active && !examState.cheated) {
+        triggerAntiCheatViolation("Jendela browser kehilangan fokus (membuka layar/aplikasi lain)");
+      }
+    });
+
+    /* =========================================================================
+       7. QUESTION RENDERING & ANSWER INTERACTION
+       ========================================================================= */
+    function renderCurrentQuestion() {
+      const idx = examState.currentIndex;
+      const qObj = examState.questions[idx];
+
+      // Stimulus
+      document.getElementById("stimulusLabel").textContent = qObj.passageTitle || "Stimulus Soal";
+      const wordCount = qObj.passage.trim().split(/\s+/).length;
+      document.getElementById("wordCountLabel").textContent = qObj.mapel === "BIN" ? `Teks Bacaan (${wordCount} kata)` : "Konteks Visual";
+      document.getElementById("stimulusSvgBox").innerHTML = qObj.svg;
+      document.getElementById("stimulusTextBox").innerHTML = `<p>${qObj.passage}</p>`;
+
+      // Question Meta
+      document.getElementById("qNumberBadge").textContent = qObj.nomor;
+      document.getElementById("qCompetencyLabel").textContent = qObj.competency;
+      const typeNames = {
+        PG: "Pilihan Ganda (Pilih 1 Jawaban)",
+        PGK_MCMA: "Pilihan Ganda Kompleks MCMA (Pilih >1 Jawaban)",
+        PGK_KAT: "Pilihan Ganda Kompleks Kategori (Tentukan Setiap Pernyataan)"
+      };
+      document.getElementById("qTypeLabel").textContent = typeNames[qObj.type];
+      document.getElementById("questionStemText").textContent = qObj.question;
+
+      // Flag Button State
+      const btnFlag = document.getElementById("btnFlagQuestion");
+      if (examState.flags[idx]) {
+        btnFlag.className = "px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5 transition";
+      } else {
+        btnFlag.className = "px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold flex items-center gap-1.5 transition";
+      }
+
+      // Render Options by Type
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const savedAns = examState.answers[idx];
+
+      if (qObj.type === "PG") {
+        const letters = ["A", "B", "C", "D"];
+        qObj.options.forEach((optText, oIdx) => {
+          const isSelected = savedAns === oIdx;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => {
+            examState.answers[idx] = oIdx;
+            renderCurrentQuestion();
+          };
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+            isSelected
+              ? "border-blue-600 bg-blue-50/90 shadow-sm"
+              : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+          }`;
+          btn.innerHTML = `
+            <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${
+              isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700"
+            }">${letters[oIdx]}</span>
+            <span class="text-sm sm:text-base font-medium text-slate-800 pt-1">${optText}</span>
+          `;
+          container.appendChild(btn);
+        });
+      } else if (qObj.type === "PGK_MCMA") {
+        const currentArr = Array.isArray(savedAns) ? savedAns : [];
+        qObj.options.forEach((optText, oIdx) => {
+          const isChecked = currentArr.includes(oIdx);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.onclick = () => {
+            let next = Array.isArray(examState.answers[idx]) ? [...examState.answers[idx]] : [];
+            if (next.includes(oIdx)) {
+              next = next.filter(x => x !== oIdx);
+            } else {
+              next.push(oIdx);
+              next.sort();
+            }
+            if (next.length === 0) delete examState.answers[idx];
+            else examState.answers[idx] = next;
+            renderCurrentQuestion();
+          };
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${
+            isChecked
+              ? "border-indigo-600 bg-indigo-50/90 shadow-sm"
+              : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+          }`;
+          btn.innerHTML = `
+            <span class="w-7 h-7 rounded-lg shrink-0 flex items-center justify-center font-extrabold text-sm border-2 ${
+              isChecked ? "bg-indigo-600 border-indigo-600 text-white" : "border-slate-300 bg-white text-transparent"
+            }">✓</span>
+            <span class="text-sm sm:text-base font-medium text-slate-800 pt-0.5">${optText}</span>
+          `;
+          container.appendChild(btn);
+        });
+      } else if (qObj.type === "PGK_KAT") {
+        const labels = qObj.catLabels || ["Benar", "Salah"];
+        const currentArr = Array.isArray(savedAns) ? [...savedAns] : [null, null, null];
+
+        const table = document.createElement("div");
+        table.className = "rounded-2xl border border-slate-200 overflow-hidden";
+        let rowsHtml = `
+          <div class="grid grid-cols-12 bg-slate-100 p-3 text-xs font-extrabold text-slate-700 border-b border-slate-200">
+            <div class="col-span-7 sm:col-span-8">Pernyataan</div>
+            <div class="col-span-5 sm:col-span-4 grid grid-cols-2 text-center">
+              <span>${labels[0]}</span>
+              <span>${labels[1]}</span>
+            </div>
+          </div>
+        `;
+        qObj.options.forEach((stmt, sIdx) => {
+          const val = currentArr[sIdx];
+          rowsHtml += `
+            <div class="grid grid-cols-12 items-center p-3.5 border-b last:border-b-0 border-slate-100 gap-2">
+              <div class="col-span-7 sm:col-span-8 text-xs sm:text-sm font-medium text-slate-800">${stmt}</div>
+              <div class="col-span-5 sm:col-span-4 grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="setCategoryAnswer(${idx}, ${sIdx}, 0)" class="py-2 rounded-xl font-bold text-xs border transition ${
+                  val === 0 ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:bg-slate-50"
+                }">${labels[0]}</button>
+                <button type="button" onclick="setCategoryAnswer(${idx}, ${sIdx}, 1)" class="py-2 rounded-xl font-bold text-xs border transition ${
+                  val === 1 ? "bg-rose-600 border-rose-600 text-white" : "bg-white border-slate-300 text-slate-600 hover:bg-slate-50"
+                }">${labels[1]}</button>
+              </div>
+            </div>
+          `;
+        });
+        table.innerHTML = rowsHtml;
+        container.appendChild(table);
+      }
+
+      // Navigation Buttons State
+      document.getElementById("btnPrevQ").disabled = idx === 0;
+      if (idx === 29) {
+        document.getElementById("btnNextQ").classList.add("hidden");
+        document.getElementById("btnFinishExam").classList.remove("hidden");
+      } else {
+        document.getElementById("btnNextQ").classList.remove("hidden");
+        document.getElementById("btnFinishExam").classList.add("hidden");
+      }
+
+      updateAnsweredBadge();
+    }
+
+    function setCategoryAnswer(qIdx, stmtIdx, choiceVal) {
+      const current = Array.isArray(examState.answers[qIdx]) ? [...examState.answers[qIdx]] : [null, null, null];
+      current[stmtIdx] = choiceVal;
+      examState.answers[qIdx] = current;
+      renderCurrentQuestion();
+    }
+
+    function toggleFlagQuestion() {
+      const idx = examState.currentIndex;
+      examState.flags[idx] = !examState.flags[idx];
+      renderCurrentQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const next = examState.currentIndex + delta;
+      if (next >= 0 && next < 30) {
+        examState.currentIndex = next;
+        renderCurrentQuestion();
+      }
+    }
+
+    function isQuestionAnswered(idx) {
+      const ans = examState.answers[idx];
+      if (ans === undefined || ans === null) return false;
+      if (Array.isArray(ans)) {
+        if (examState.questions[idx].type === "PGK_KAT") {
+          return ans.every(v => v === 0 || v === 1);
+        }
+        return ans.length > 0;
+      }
+      return true;
+    }
+
+    function updateAnsweredBadge() {
+      let count = 0;
+      for (let i = 0; i < 30; i++) {
+        if (isQuestionAnswered(i)) count++;
+      }
+      document.getElementById("answeredCountBadge").textContent = count;
+    }
+
+    function openNavDrawer() {
+      const grid = document.getElementById("navGridButtons");
+      grid.innerHTML = "";
+      for (let i = 0; i < 30; i++) {
+        const answered = isQuestionAnswered(i);
+        const flagged = examState.flags[i];
+        const isCurrent = i === examState.currentIndex;
+        let cls = "bg-slate-100 text-slate-700 hover:bg-slate-200";
+        if (flagged) cls = "bg-amber-400 text-slate-950";
+        else if (answered) cls = "bg-blue-600 text-white";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `h-10 rounded-xl font-extrabold text-xs transition ${cls} ${isCurrent ? "ring-2 ring-offset-2 ring-slate-900" : ""}`;
+        btn.textContent = i + 1;
+        btn.onclick = () => {
+          examState.currentIndex = i;
+          renderCurrentQuestion();
+          closeModal("modalNavDrawer");
+        };
+        grid.appendChild(btn);
+      }
+      openModal("modalNavDrawer");
+    }
+
+    function openFinishConfirmModal() {
+      let answered = 0;
+      for (let i = 0; i < 30; i++) if (isQuestionAnswered(i)) answered++;
+      document.getElementById("finishConfirmText").textContent =
+        `Anda telah menjawab ${answered} dari 30 soal. Setelah dikumpulkan, ujian akan ditutup dan skor langsung dikirimkan ke guru.`;
+      openModal("modalFinishConfirm");
+    }
+
+    /* =========================================================================
+       8. GRADING, RESULT DISPLAY & GOOGLE SPREADSHEET SUBMISSION
+       ========================================================================= */
+    function checkSingleAnswerCorrect(qObj, userAns) {
+      if (userAns === undefined || userAns === null) return false;
+      if (qObj.type === "PG") {
+        return userAns === qObj.answer;
+      }
+      if (qObj.type === "PGK_MCMA" || qObj.type === "PGK_KAT") {
+        if (!Array.isArray(userAns) || !Array.isArray(qObj.answer)) return false;
+        if (userAns.length !== qObj.answer.length) return false;
+        return qObj.answer.every((val, i) => val === userAns[i]);
+      }
+      return false;
+    }
+
+    async function finishExam(status = "AMAN", keterangan = "Selesai", isForcedCheat = false) {
+      examState.active = false;
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      document.getElementById("btnTeacherMode").classList.remove("hidden");
+
+      let correctCount = 0;
+      examState.questions.forEach((qObj, idx) => {
+        if (checkSingleAnswerCorrect(qObj, examState.answers[idx])) {
+          correctCount++;
+        }
+      });
+
+      const finalScore = isForcedCheat ? 0 : Math.round((correctCount / 30) * 100);
+      const nowStr = new Date().toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" });
+
+      const record = {
+        timestamp: nowStr,
+        nama: examState.student.nama,
+        tglLahir: examState.student.tglLahir,
+        sekolah: examState.student.sekolah,
+        absen: examState.student.absen,
+        mapel: examState.mapel === "BIN" ? "Bahasa Indonesia" : "Matematika",
+        mapelCode: examState.mapel,
+        paket: examState.paket,
+        skor: finalScore,
+        benar: isForcedCheat ? 0 : correctCount,
+        status,
+        keterangan
+      };
+
+      examResults.unshift(record);
+      localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(examResults));
+
+      // Render Result Screen
+      switchView("viewResult");
+      const headerBg = document.getElementById("resultHeaderBg");
+      if (status === "CURANG") {
+        headerBg.className = "bg-gradient-to-r from-rose-700 to-red-800 p-6 sm:p-8 text-white text-center";
+        document.getElementById("resultStatusPill").textContent = "STATUS: CURANG (DISKUALIFIKASI OTOMATIS)";
+        document.getElementById("resultTitleText").textContent = "Ujian Dihentikan Karena Pelanggaran";
+        document.getElementById("resultSubText").textContent = `Alasan: ${keterangan}. Laporan kecurangan telah tercatat.`;
+      } else {
+        headerBg.className = "bg-gradient-to-r from-emerald-600 to-teal-700 p-6 sm:p-8 text-white text-center";
+        document.getElementById("resultStatusPill").textContent = "UJIAN SELESAI • STATUS: AMAN";
+        document.getElementById("resultTitleText").textContent = "Selamat! Tryout Telah Selesai";
+        document.getElementById("resultSubText").textContent = "Hasil pengerjaan Anda berhasil disimpan dan dikirim ke sistem rekap.";
+      }
+
+      document.getElementById("resultScoreValue").textContent = finalScore;
+      document.getElementById("resultCorrectSummary").textContent =
+        status === "CURANG" ? "Skor 0 (Pelanggaran Anti-Curang)" : `Menjawab benar ${correctCount} dari 30 soal`;
+      document.getElementById("resNama").textContent = record.nama;
+      document.getElementById("resSekolah").textContent = `${record.sekolah} (No. ${record.absen})`;
+      document.getElementById("resMapel").textContent = `${record.mapel} - Paket ${record.paket}`;
+
+      // Render Discussion if allowed by Teacher
+      const showKey = appConfig.showKeys[`${examState.mapel}_${examState.paket}`];
+      const discWrapper = document.getElementById("discussionWrapper");
+      const discNote = document.getElementById("discussionAccessNote");
+      if (showKey && status !== "CURANG") {
+        discWrapper.classList.remove("hidden");
+        discNote.textContent = "Kunci jawaban & pembahasan aktif untuk paket ini.";
+        renderDiscussionList();
+      } else {
+        discWrapper.classList.add("hidden");
+        discNote.textContent = status === "CURANG"
+          ? "Pembahasan dikunci karena status pelanggaran."
+          : "Kunci jawaban & pembahasan sedang dinonaktifkan oleh guru.";
+      }
+
+      // Send to Google Spreadsheet if configured
+      await sendResultToSpreadsheet(record);
+    }
+
+    function renderDiscussionList() {
+      const list = document.getElementById("discussionList");
+      list.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      examState.questions.forEach((qObj, idx) => {
+        const userAns = examState.answers[idx];
+        const isCorrect = checkSingleAnswerCorrect(qObj, userAns);
+
+        let userText = "Tidak dijawab";
+        let keyText = "";
+
+        if (qObj.type === "PG") {
+          if (userAns !== undefined && userAns !== null) userText = `${letters[userAns]}. ${qObj.options[userAns]}`;
+          keyText = `${letters[qObj.answer]}. ${qObj.options[qObj.answer]}`;
+        } else if (qObj.type === "PGK_MCMA") {
+          if (Array.isArray(userAns) && userAns.length) userText = userAns.map(i => `• ${qObj.options[i]}`).join("<br>");
+          keyText = qObj.answer.map(i => `• ${qObj.options[i]}`).join("<br>");
+        } else if (qObj.type === "PGK_KAT") {
+          const lbl = qObj.catLabels || ["Benar", "Salah"];
+          if (Array.isArray(userAns)) userText = userAns.map((v, i) => `${i + 1}. ${v !== null ? lbl[v] : "-"}`).join(" | ");
+          keyText = qObj.answer.map((v, i) => `${i + 1}. ${lbl[v]}`).join(" | ");
+        }
+
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-2xl p-5 border-l-4 shadow-sm border border-slate-200 ${isCorrect ? "border-l-emerald-500" : "border-l-rose-500"}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-sm text-slate-900">Soal No. ${qObj.nomor} <span class="text-xs font-normal text-slate-500">(${qObj.competency})</span></span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${isCorrect ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+              ${isCorrect ? "BENAR ✓" : "SALAH ✕"}
+            </span>
+          </div>
+          <p class="text-sm font-semibold text-slate-800 mb-3">${qObj.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-3">
+            <div>
+              <span class="text-slate-400 font-bold block mb-1">Jawaban Anda:</span>
+              <div class="font-semibold text-slate-700">${userText}</div>
+            </div>
+            <div>
+              <span class="text-emerald-600 font-bold block mb-1">Kunci Jawaban:</span>
+              <div class="font-bold text-emerald-800">${keyText}</div>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+            <strong class="text-blue-800">Pembahasan:</strong> ${qObj.explanation}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function returnToHome() {
+      document.getElementById("inpToken").value = "";
+      switchView("viewLogin");
+    }
+
+    async function sendResultToSpreadsheet(record) {
+      const statusEl = document.getElementById("resCloudStatus");
+      if (!appConfig.gasUrl) {
+        statusEl.textContent = "Tersimpan Lokal (URL Spreadsheet belum diatur)";
+        statusEl.className = "text-amber-600 font-bold";
+        return;
+      }
+      statusEl.textContent = "Mengirim ke Google Spreadsheet...";
+      statusEl.className = "text-blue-600 font-bold";
+      try {
+        await fetch(appConfig.gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "submitResult", data: record })
+        });
+        statusEl.textContent = "Terkirim ke Google Spreadsheet ✓";
+        statusEl.className = "text-emerald-600 font-bold";
+      } catch (err) {
+        statusEl.textContent = "Gagal kirim cloud (Tersimpan di perangkat)";
+        statusEl.className = "text-rose-600 font-bold";
+      }
+    }
+
+    /* =========================================================================
+       9. TEACHER MODE (PIN: GUSLAH1OK, TOKENS, EDITOR, CLOUD SYNC, EXPORT)
+       ========================================================================= */
+    function openPinModal() {
+      document.getElementById("inpTeacherPin").value = "";
+      openModal("modalTeacherPin");
+      setTimeout(() => document.getElementById("inpTeacherPin").focus(), 100);
+    }
+
+    function verifyTeacherPin(e) {
+      e.preventDefault();
+      const pin = document.getElementById("inpTeacherPin").value.trim().toUpperCase();
+      if (pin !== TEACHER_PIN) {
+        showToast("❌ PIN Guru salah! Akses ditolak.", "error");
+        return;
+      }
+      closeModal("modalTeacherPin");
+      initTeacherDashboard();
+      switchView("viewTeacher");
+      showToast("Selamat datang di Mode Guru!", "success");
+    }
+
+    function exitTeacherMode() {
+      switchView("viewLogin");
+    }
+
+    function switchTeacherTab(tabName) {
+      document.querySelectorAll(".teacher-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`teacherPanel_${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".t-tab-btn").forEach(b => {
+        b.className = "t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap text-slate-600 hover:bg-slate-100 transition";
+      });
+      document.getElementById(`tTab_${tabName}`).className =
+        "t-tab-btn px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm whitespace-nowrap bg-blue-600 text-white transition";
+    }
+
+    function initTeacherDashboard() {
+      document.getElementById("inpGasUrl").value = appConfig.gasUrl || "";
+      renderResultsTable();
+      renderTokenSettingsGrid();
+
+      // Populate 1-30 number selector
+      const selNo = document.getElementById("editNomor");
+      selNo.innerHTML = "";
+      for (let i = 1; i <= 30; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = `Soal Nomor ${i}`;
+        selNo.appendChild(opt);
+      }
+      loadQuestionToEditor();
+    }
+
+    function renderResultsTable() {
+      const fMapel = document.getElementById("filterMapel").value;
+      const fPaket = document.getElementById("filterPaket").value;
+      const fStatus = document.getElementById("filterStatus").value;
+      const fSearch = document.getElementById("filterSearch").value.toLowerCase();
+
+      const filtered = examResults.filter(r => {
+        const mCode = r.mapelCode || (r.mapel === "Bahasa Indonesia" ? "BIN" : "MTK");
+        if (fMapel !== "ALL" && mCode !== fMapel) return false;
+        if (fPaket !== "ALL" && String(r.paket) !== fPaket) return false;
+        if (fStatus !== "ALL" && r.status !== fStatus) return false;
+        if (fSearch && !(`${r.nama} ${r.sekolah}`).toLowerCase().includes(fSearch)) return false;
+        return true;
+      });
+
+      document.getElementById("statTotalPeserta").textContent = filtered.length;
+      document.getElementById("statTotalAman").textContent = filtered.filter(r => r.status === "AMAN").length;
+      document.getElementById("statTotalCurang").textContent = filtered.filter(r => r.status === "CURANG").length;
+
+      const tbody = document.getElementById("resultsTableBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 text-xs">Belum ada data pengerjaan siswa yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-3 text-slate-500 whitespace-nowrap">${r.timestamp}</td>
+          <td class="p-3 font-bold text-slate-900">${r.nama}</td>
+          <td class="p-3 text-slate-600">${r.tglLahir}</td>
+          <td class="p-3 text-slate-700">${r.sekolah} <span class="text-slate-400">(#${r.absen})</span></td>
+          <td class="p-3 font-semibold text-slate-800">${r.mapel} • Pkt ${r.paket}</td>
+          <td class="p-3 font-black text-base ${r.status === "CURANG" ? "text-rose-600" : "text-blue-700"}">${r.skor}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${
+              r.status === "CURANG" ? "bg-rose-100 text-rose-700" : "bg-emerald-100 text-emerald-700"
+            }">${r.status}</span>
+            ${r.keterangan ? `<div class="text-[10px] text-slate-400 mt-0.5">${r.keterangan}</div>` : ""}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function exportResultsCSV() {
+      if (examResults.length === 0) {
+        showToast("Belum ada data skor untuk diexport.", "warning");
+        return;
+      }
+      const headers = ["Waktu", "Nama Lengkap", "Tanggal Lahir", "Nama Sekolah", "No Absen", "Mata Pelajaran", "Paket", "Skor", "Benar", "Status", "Keterangan"];
+      const rows = examResults.map(r => [
+        `"${r.timestamp}"`, `"${r.nama}"`, `"${r.tglLahir}"`, `"${r.sekolah}"`,
+        `"${r.absen}"`, `"${r.mapel}"`, `"${r.paket}"`, r.skor, r.benar, `"${r.status}"`, `"${r.keterangan || ""}"`
+      ].join(","));
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Rekap_TKA_SD_2027_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("File CSV rekap nilai berhasil diunduh!", "success");
+    }
+
+    function renderTokenSettingsGrid() {
+      const grid = document.getElementById("tokenSettingsGrid");
+      const subjects = [
+        { code: "BIN", name: "Bahasa Indonesia", color: "blue" },
+        { code: "MTK", name: "Matematika", color: "indigo" }
+      ];
+
+      grid.innerHTML = subjects.map(sub => {
+        let rows = "";
+        for (let p = 1; p <= 5; p++) {
+          const k = `${sub.code}_${p}`;
+          const tokVal = appConfig.tokens[k] || "";
+          const keyOn = !!appConfig.showKeys[k];
+          rows += `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-xs sm:text-sm text-slate-800 w-20">Paket ${p}</div>
+              <input type="text" id="tokInput_${k}" value="${tokVal}" onchange="updateTokenValue('${k}', this.value)" class="w-28 px-3 py-1.5 rounded-xl border border-slate-300 text-center font-extrabold text-xs uppercase bg-white" placeholder="TOKEN" />
+              <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                <input type="checkbox" ${keyOn ? "checked" : ""} onchange="updateShowKeyToggle('${k}', this.checked)" class="w-4 h-4 accent-emerald-600 rounded" />
+                <span>Kunci & Bahas</span>
+              </label>
+            </div>
+          `;
+        }
+        return `
+          <div class="rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h4 class="font-extrabold text-base text-${sub.color}-700 border-b border-slate-100 pb-2">${sub.name}</h4>
+            ${rows}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateTokenValue(key, val) {
+      appConfig.tokens[key] = val.trim().toUpperCase();
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+    }
+
+    function updateShowKeyToggle(key, isChecked) {
+      appConfig.showKeys[key] = isChecked;
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+    }
+
+    function loadQuestionToEditor() {
+      const mapel = document.getElementById("editMapel").value;
+      const paket = parseInt(document.getElementById("editPaket").value, 10);
+      const nomor = parseInt(document.getElementById("editNomor").value, 10);
+      const qObj = getQuestionData(mapel, paket, nomor);
+
+      document.getElementById("editTypeInfo").textContent = qObj.type;
+      document.getElementById("editCompInfo").textContent = qObj.competency;
+      document.getElementById("editStimulusText").value = qObj.passage;
+      document.getElementById("editQuestionText").value = qObj.question;
+      document.getElementById("editExplanationText").value = qObj.explanation;
+
+      const optArea = document.getElementById("editOptionsArea");
+      optArea.innerHTML = `<label class="block text-xs font-bold text-slate-700">Pilihan Jawaban & Kunci Jawaban</label>`;
+
+      if (qObj.type === "PG") {
+        const letters = ["A", "B", "C", "D"];
+        qObj.options.forEach((opt, i) => {
+          optArea.innerHTML += `
+            <div class="flex items-center gap-2">
+              <input type="radio" name="editPgKey" value="${i}" ${qObj.answer === i ? "checked" : ""} class="w-4 h-4 accent-blue-600" />
+              <span class="font-bold text-xs w-5">${letters[i]}.</span>
+              <input type="text" id="editOpt_${i}" value="${opt.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+            </div>
+          `;
+        });
+      } else if (qObj.type === "PGK_MCMA") {
+        qObj.options.forEach((opt, i) => {
+          const checked = Array.isArray(qObj.answer) && qObj.answer.includes(i);
+          optArea.innerHTML += `
+            <div class="flex items-center gap-2">
+              <input type="checkbox" id="editMcmaKey_${i}" ${checked ? "checked" : ""} class="w-4 h-4 accent-indigo-600" />
+              <input type="text" id="editOpt_${i}" value="${opt.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+            </div>
+          `;
+        });
+      } else if (qObj.type === "PGK_KAT") {
+        const lbl = qObj.catLabels || ["Benar", "Salah"];
+        qObj.options.forEach((opt, i) => {
+          optArea.innerHTML += `
+            <div class="flex items-center gap-2">
+              <select id="editKatKey_${i}" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
+                <option value="0" ${qObj.answer[i] === 0 ? "selected" : ""}>${lbl[0]}</option>
+                <option value="1" ${qObj.answer[i] === 1 ? "selected" : ""}>${lbl[1]}</option>
+              </select>
+              <input type="text" id="editOpt_${i}" value="${opt.replace(/"/g, '&quot;')}" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+            </div>
+          `;
+        });
+      }
+    }
+
+    function saveSingleQuestionEdit() {
+      const mapel = document.getElementById("editMapel").value;
+      const paket = parseInt(document.getElementById("editPaket").value, 10);
+      const nomor = parseInt(document.getElementById("editNomor").value, 10);
+      const qObj = getQuestionData(mapel, paket, nomor);
+
+      const passage = document.getElementById("editStimulusText").value.trim();
+      const question = document.getElementById("editQuestionText").value.trim();
+      const explanation = document.getElementById("editExplanationText").value.trim();
+
+      const options = [];
+      let answer = null;
+
+      if (qObj.type === "PG") {
+        for (let i = 0; i < 4; i++) options.push(document.getElementById(`editOpt_${i}`).value);
+        const sel = document.querySelector('input[name="editPgKey"]:checked');
+        answer = sel ? parseInt(sel.value, 10) : 0;
+      } else if (qObj.type === "PGK_MCMA") {
+        answer = [];
+        for (let i = 0; i < 3; i++) {
+          options.push(document.getElementById(`editOpt_${i}`).value);
+          if (document.getElementById(`editMcmaKey_${i}`).checked) answer.push(i);
+        }
+      } else if (qObj.type === "PGK_KAT") {
+        answer = [];
+        for (let i = 0; i < 3; i++) {
+          options.push(document.getElementById(`editOpt_${i}`).value);
+          answer.push(parseInt(document.getElementById(`editKatKey_${i}`).value, 10));
+        }
+      }
+
+      const editKey = `${mapel}_${paket}_${nomor}`;
+      appConfig.customEdits[editKey] = { passage, question, options, answer, explanation };
+
+      // Sync group passage for Bahasa Indonesia (3 questions share 1 stimulus)
+      if (mapel === "BIN") {
+        const grpStart = Math.floor((nomor - 1) / 3) * 3 + 1;
+        const grpKey = `${mapel}_${paket}_${grpStart}`;
+        appConfig.customEdits[grpKey] = { ...(appConfig.customEdits[grpKey] || {}), passage };
+      }
+
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+      showToast(`✓ Soal ${mapel} Paket ${paket} No. ${nomor} berhasil disimpan!`, "success");
+    }
+
+    function resetSingleQuestionEdit() {
+      const mapel = document.getElementById("editMapel").value;
+      const paket = parseInt(document.getElementById("editPaket").value, 10);
+      const nomor = parseInt(document.getElementById("editNomor").value, 10);
+      delete appConfig.customEdits[`${mapel}_${paket}_${nomor}`];
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+      loadQuestionToEditor();
+      showToast("Soal dikembalikan ke versi bawaan.", "info");
+    }
+
+    async function saveGasUrlAndSync() {
+      const url = document.getElementById("inpGasUrl").value.trim();
+      appConfig.gasUrl = url;
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+      if (!url) {
+        showToast("URL Spreadsheet dikosongkan (Mode Lokal).", "warning");
+        return;
+      }
+      await saveAndPublishConfig();
+    }
+
+    async function saveAndPublishConfig() {
+      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+      if (!appConfig.gasUrl) {
+        showToast("Tersimpan di perangkat ini. Masukkan URL Google Apps Script di tab Cloud agar sinkron lintas perangkat!", "warning");
+        return;
+      }
+      showToast("Mempublikasikan konfigurasi & soal ke Cloud...", "info");
+      try {
+        await fetch(appConfig.gasUrl, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type: "saveConfig", config: appConfig })
+        });
+        showToast("☁️ Berhasil! Semua editan soal & token kini berlaku untuk seluruh perangkat.", "success");
+      } catch (err) {
+        showToast("Gagal terhubung ke Google Spreadsheet.", "error");
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!appConfig.gasUrl) {
+        showToast("URL Google Apps Script belum diisi.", "warning");
+        return;
+      }
+      showToast("Menarik data terbaru dari Google Spreadsheet...", "info");
+      try {
+        const res = await fetch(`${appConfig.gasUrl}?action=getAll`);
+        const json = await res.json();
+        if (json && json.status === "ok") {
+          if (json.config && json.config.tokens) {
+            appConfig = { ...appConfig, ...json.config };
+            localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+          }
+          if (Array.isArray(json.results)) {
+            examResults = json.results.reverse();
+            localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(examResults));
+          }
+          renderResultsTable();
+          renderTokenSettingsGrid();
+          loadQuestionToEditor();
+          document.getElementById("syncBadgeText").textContent = "Cloud Tersinkron";
+          showToast("✓ Sinkronisasi Cloud berhasil!", "success");
+        }
+      } catch (err) {
+        showToast("Tidak dapat menarik data Cloud. Pastikan akses Web App diatur ke 'Anyone'.", "error");
+      }
+    }
+
+    function copyAppsScriptCode() {
+      const code = document.getElementById("gasCodeBlock").textContent;
+      const ta = document.createElement("textarea");
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("📋 Kode Google Apps Script berhasil disalin!", "success");
+    }
+
+    /* =========================================================================
+       10. INITIALIZATION ON PAGE LOAD
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      if (appConfig.gasUrl) {
+        document.getElementById("syncBadgeText").textContent = "Terhubung Cloud";
+        // Silently pull latest teacher config/edits so all students get updated questions & tokens
+        fetch(`${appConfig.gasUrl}?action=getAll`)
+          .then(r => r.json())
+          .then(json => {
+            if (json && json.status === "ok" && json.config && json.config.tokens) {
+              appConfig = { ...appConfig, ...json.config };
+              localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(appConfig));
+            }
+          })
+          .catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
